@@ -14,6 +14,7 @@ import {
   GENERATION_SHIP_HOMECOMING_UNIVERSE_ID,
   generationShipHomecomingCaptionArtifacts,
   generationShipHomecomingPhases,
+  generationShipHomecomingPlaneChallenges,
   generationShipHomecomingPresumedAnchors,
   generationShipHomecomingUniverse,
 } from '../../src/config/universes/youtube';
@@ -42,6 +43,7 @@ const universe = generationShipHomecomingUniverse as unknown as Universe & {
       description?: string;
       type?: KeyframeType;
       precision?: TimePrecision;
+      plane?: { real: number; departure: number; zeroStatus: string };
     }>;
     windows: { strategy: string };
   };
@@ -274,5 +276,57 @@ describe('the transcript states its confidence and the byte-identical tracks', (
     expect(verification.measured.captionTracksAcquired).toBe(2);
     expect(verification.measured.captionTracksByteIdentical).toBe(true);
     expect(verification.measured.chapterCount).toBe(0);
+  });
+});
+
+describe('the 42i plane reading covers both sides', () => {
+  test('the challenge set is balanced: six ship, six Earth, two shared', () => {
+    expect(generationShipHomecomingPlaneChallenges).toHaveLength(14);
+    const sides = generationShipHomecomingPlaneChallenges.reduce<Record<string, number>>(
+      (acc, challenge) => ({ ...acc, [challenge.side]: (acc[challenge.side] ?? 0) + 1 }),
+      {},
+    );
+    expect(sides.ship).toBe(6);
+    expect(sides.earth).toBe(6);
+    expect(sides.shared).toBe(2);
+  });
+
+  test('every sample is a valid 42i value and its notation agrees', () => {
+    for (const challenge of generationShipHomecomingPlaneChallenges) {
+      expect(challenge.plane.real).toBeGreaterThanOrEqual(0);
+      expect(challenge.plane.real).toBeLessThanOrEqual(1);
+      expect(challenge.plane.departure).toBeGreaterThanOrEqual(0);
+      expect(challenge.plane.departure).toBeLessThanOrEqual(1);
+      expect(['established', 'not_established']).toContain(challenge.plane.zeroStatus);
+      expect(challenge.notation).toBe(
+        `${challenge.plane.real.toFixed(2)}+${challenge.plane.departure.toFixed(2)}i`,
+      );
+    }
+  });
+
+  test('each challenge sits on a keyframe carrying the same sample', () => {
+    const byId = new Map(
+      (universe.temporalStructure.keyframes as Array<{
+        id: string;
+        timestamp: bigint;
+        plane?: { real: number; departure: number; zeroStatus: string };
+      }>).map((keyframe) => [keyframe.id, keyframe]),
+    );
+    for (const challenge of generationShipHomecomingPlaneChallenges) {
+      const keyframe = byId.get(challenge.keyframeId);
+      expect(keyframe).toBeDefined();
+      expect(offsetSeconds(keyframe!.timestamp)).toBeCloseTo(challenge.atSeconds, 3);
+      expect(keyframe!.plane).toEqual(challenge.plane);
+    }
+  });
+
+  test('the reading names the notation and links the ledger', () => {
+    const reading = universe.metadata.planeReading as {
+      notation: string;
+      challenges: number;
+    };
+    expect(reading.notation).toContain('i');
+    expect(reading.challenges).toBe(14);
+    expect(universe.metadata.planeChallenges).toBe(generationShipHomecomingPlaneChallenges);
   });
 });
