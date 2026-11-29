@@ -9,6 +9,7 @@ import { texasPaulTtsuMailersUniverse } from './texas-paul-ttsu-mailers';
 import { beckDoublespeakUniverse } from './beck-doublespeak';
 import { dreyTheranosUniverse } from './drey-theranos';
 import { cartoonPhysicsUniverse } from './cartoon-physics';
+import { whiteBoomersUniverse } from './white-boomers';
 import { anchorWatchSeriesUniverse } from './anchor-watch';
 import { anchorWatchHegseth20261026Universe } from './anchor-watch-2026-10-26';
 
@@ -20,7 +21,9 @@ import { anchorWatchHegseth20261026Universe } from './anchor-watch-2026-10-26';
  * response replays, a reading-order map of the pamphlet that passage reads aloud, the
  * doublespeak cut of that passage, one publication-anchored video
  * essay whose keyframes are absolute instants inside its own runtime, and one essay whose
- * five chapters and nineteen keyframes are measured offsets from its auto-caption track.
+ * five chapters and nineteen keyframes are measured offsets from its auto-caption track,
+ * and one 5:51 interview clip whose eight editorial phases and twenty-four keyframes are
+ * measured offsets from a single caption rendering (the two English tracks are identical).
  * The drift is not a universe either: it is the *relation* between the two clocks, so it
  * lives with them (see `beck-responder-clocks.ts` and `src/utils/clock-drift.ts`), and the
  * transcript hangs off the pair because every line of it is addressed on one or both of
@@ -39,6 +42,7 @@ export const youtubeUniverses: Universe[] = [
   dreyTheranosUniverse,
   texasPaulTtsuMailersUniverse,
   cartoonPhysicsUniverse,
+  whiteBoomersUniverse,
   anchorWatchSeriesUniverse,
   anchorWatchHegseth20261026Universe,
 ];
@@ -126,6 +130,15 @@ export {
   CARTOON_PHYSICS_PUBLISHED,
   CARTOON_PHYSICS_RUNTIME_SECONDS,
 } from './cartoon-physics';
+
+export {
+  whiteBoomersUniverse,
+  whiteBoomersPhases,
+  whiteBoomersCaptionArtifacts,
+  WHITE_BOOMERS_UNIVERSE_ID,
+  WHITE_BOOMERS_PUBLISHED,
+  WHITE_BOOMERS_RUNTIME_SECONDS,
+} from './white-boomers';
 
 export {
   anchorWatchSeriesUniverse,
