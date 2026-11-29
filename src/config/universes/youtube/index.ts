@@ -21,6 +21,14 @@ import { everyWayEvangelicalChristianityUniverse } from './every-way-evangelical
 import { plcProgramming10LessonsUniverse } from './plc-programming-10-lessons';
 import { anchorWatchSeriesUniverse } from './anchor-watch';
 import { anchorWatchHegseth20261026Universe } from './anchor-watch-2026-10-26';
+import { dougWilsonControlUniverse } from './doug-wilson-control';
+import { whyEvangelicalsSideWithEstrangedParentsUniverse } from './why-evangelicals-side-with-estranged-parents';
+import { hegsethJustFkedHisLifeUniverse } from './hegseth-just-fked-his-life';
+import { trumpsWorstCrimeStephenMillerJimJordanUniverse } from './trumps-worst-crime-stephen-miller-jim-jordan';
+import { seanDuffysFaaFiascoUniverse } from './sean-duffys-faa-fiasco';
+import { americaHasAChristianNationalistProblemUniverse } from './america-has-a-christian-nationalist-problem';
+import { politicsChatNovember192026Universe } from './politics-chat-november-19-2026';
+import { theTruckStopsAreAwfullyQuietTheseDaysUniverse } from './the-truck-stops-are-awfully-quiet-these-days';
 
 /**
  * The `youtube/` namespace barrel.
@@ -68,6 +76,14 @@ export const youtubeUniverses: Universe[] = [
   anchorWatchSeriesUniverse,
   anchorWatchHegseth20261026Universe,
   ...lizOyerShortsUniverses,
+  dougWilsonControlUniverse,
+  whyEvangelicalsSideWithEstrangedParentsUniverse,
+  hegsethJustFkedHisLifeUniverse,
+  trumpsWorstCrimeStephenMillerJimJordanUniverse,
+  seanDuffysFaaFiascoUniverse,
+  americaHasAChristianNationalistProblemUniverse,
+  politicsChatNovember192026Universe,
+  theTruckStopsAreAwfullyQuietTheseDaysUniverse,
 ];
 
 export {
@@ -261,3 +277,83 @@ export {
   LIZ_OYER_LUCAS_UNIVERSE_ID,
   LIZ_OYER_WATERGATE_UNIVERSE_ID,
 } from './liz-oyer-shorts';
+
+export {
+  dougWilsonControlUniverse,
+  dougWilsonControlChapters,
+  dougWilsonControlCaptionArtifacts,
+  dougWilsonControlPresumedAnchors,
+  DOUG_WILSON_CONTROL_UNIVERSE_ID,
+  DOUG_WILSON_CONTROL_PUBLISHED,
+  DOUG_WILSON_CONTROL_RUNTIME_SECONDS,
+} from './doug-wilson-control';
+
+export {
+  whyEvangelicalsSideWithEstrangedParentsUniverse,
+  whyEvangelicalsSideWithEstrangedParentsChapters,
+  whyEvangelicalsSideWithEstrangedParentsCaptionArtifacts,
+  whyEvangelicalsSideWithEstrangedParentsPresumedAnchors,
+  WHY_EVANGELICALS_SIDE_WITH_ESTRANGED_PARENTS_UNIVERSE_ID,
+  WHY_EVANGELICALS_SIDE_WITH_ESTRANGED_PARENTS_PUBLISHED,
+  WHY_EVANGELICALS_SIDE_WITH_ESTRANGED_PARENTS_RUNTIME_SECONDS,
+} from './why-evangelicals-side-with-estranged-parents';
+
+export {
+  hegsethJustFkedHisLifeUniverse,
+  hegsethJustFkedHisLifeChapters,
+  hegsethJustFkedHisLifeCaptionArtifacts,
+  hegsethJustFkedHisLifePresumedAnchors,
+  HEGSETH_JUST_FKED_HIS_LIFE_UNIVERSE_ID,
+  HEGSETH_JUST_FKED_HIS_LIFE_PUBLISHED,
+  HEGSETH_JUST_FKED_HIS_LIFE_RUNTIME_SECONDS,
+} from './hegseth-just-fked-his-life';
+
+export {
+  trumpsWorstCrimeStephenMillerJimJordanUniverse,
+  trumpsWorstCrimeStephenMillerJimJordanChapters,
+  trumpsWorstCrimeStephenMillerJimJordanCaptionArtifacts,
+  trumpsWorstCrimeStephenMillerJimJordanPresumedAnchors,
+  TRUMPS_WORST_CRIME_STEPHEN_MILLER_JIM_JORDAN_UNIVERSE_ID,
+  TRUMPS_WORST_CRIME_STEPHEN_MILLER_JIM_JORDAN_PUBLISHED,
+  TRUMPS_WORST_CRIME_STEPHEN_MILLER_JIM_JORDAN_RUNTIME_SECONDS,
+} from './trumps-worst-crime-stephen-miller-jim-jordan';
+
+export {
+  seanDuffysFaaFiascoUniverse,
+  seanDuffysFaaFiascoChapters,
+  seanDuffysFaaFiascoCaptionArtifacts,
+  seanDuffysFaaFiascoPresumedAnchors,
+  SEAN_DUFFYS_FAA_FIASCO_UNIVERSE_ID,
+  SEAN_DUFFYS_FAA_FIASCO_PUBLISHED,
+  SEAN_DUFFYS_FAA_FIASCO_RUNTIME_SECONDS,
+} from './sean-duffys-faa-fiasco';
+
+export {
+  americaHasAChristianNationalistProblemUniverse,
+  americaHasAChristianNationalistProblemChapters,
+  americaHasAChristianNationalistProblemCaptionArtifacts,
+  americaHasAChristianNationalistProblemPresumedAnchors,
+  AMERICA_HAS_A_CHRISTIAN_NATIONALIST_PROBLEM_UNIVERSE_ID,
+  AMERICA_HAS_A_CHRISTIAN_NATIONALIST_PROBLEM_PUBLISHED,
+  AMERICA_HAS_A_CHRISTIAN_NATIONALIST_PROBLEM_RUNTIME_SECONDS,
+} from './america-has-a-christian-nationalist-problem';
+
+export {
+  politicsChatNovember192026Universe,
+  politicsChatNovember192026Chapters,
+  politicsChatNovember192026CaptionArtifacts,
+  politicsChatNovember192026PresumedAnchors,
+  POLITICS_CHAT_NOVEMBER_19_2026_UNIVERSE_ID,
+  POLITICS_CHAT_NOVEMBER_19_2026_PUBLISHED,
+  POLITICS_CHAT_NOVEMBER_19_2026_RUNTIME_SECONDS,
+} from './politics-chat-november-19-2026';
+
+export {
+  theTruckStopsAreAwfullyQuietTheseDaysUniverse,
+  theTruckStopsAreAwfullyQuietTheseDaysChapters,
+  theTruckStopsAreAwfullyQuietTheseDaysCaptionArtifacts,
+  theTruckStopsAreAwfullyQuietTheseDaysPresumedAnchors,
+  THE_TRUCK_STOPS_ARE_AWFULLY_QUIET_THESE_DAYS_UNIVERSE_ID,
+  THE_TRUCK_STOPS_ARE_AWFULLY_QUIET_THESE_DAYS_PUBLISHED,
+  THE_TRUCK_STOPS_ARE_AWFULLY_QUIET_THESE_DAYS_RUNTIME_SECONDS,
+} from './the-truck-stops-are-awfully-quiet-these-days';
