@@ -365,7 +365,11 @@ export {
   generationShipHomecomingPhases,
   generationShipHomecomingCaptionArtifacts,
   generationShipHomecomingPresumedAnchors,
+  generationShipHomecomingPlaneChallenges,
+  planeNotation,
   GENERATION_SHIP_HOMECOMING_UNIVERSE_ID,
   GENERATION_SHIP_HOMECOMING_PUBLISHED,
   GENERATION_SHIP_HOMECOMING_RUNTIME_SECONDS,
 } from './what-if-a-generation-ship-came-home';
+
+export type { PlaneSample } from './what-if-a-generation-ship-came-home';

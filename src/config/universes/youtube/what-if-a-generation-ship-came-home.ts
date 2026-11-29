@@ -37,6 +37,13 @@ import { dateToNanoseconds } from '../../../utils/temporal-conversion';
  * are kept visible with `hydration: 'presumed'` and `metadata.presumed` is the ledger of
  * the same ids; the test pins that each is still unregistered.
  *
+ * 42i NOTATION. The challenges each side faces are sampled on the 42i plane: `real` is
+ * the real-science grounding (0-1), `departure` is the fictional/nominal distance from an
+ * anchored zeroth (0-1), and `zeroStatus` says whether the work anchors the challenge to a
+ * real zeroth. The samples sit on the challenge keyframes and are collected in
+ * `generationShipHomecomingPlaneChallenges`; the notation is `real+departure i`. Every
+ * value is assigned by judgement, not measured.
+ *
  * CONTAINMENT. One owner: the work is a member of the NASA operations container because
  * its science spine is NASA's ISS and Apollo research; the generation ship itself is
  * fiction.
@@ -60,6 +67,27 @@ export const GENERATION_SHIP_HOMECOMING_RUNTIME_SECONDS = 13592;
 /** A runtime offset on the video's own clock: publication instant + mm:ss. */
 const at = (seconds: number): bigint =>
   GENERATION_SHIP_HOMECOMING_PUBLISHED + BigInt(Math.round(seconds * 1000)) * 1_000_000n;
+
+/**
+ * A 42i plane sample. `real` is the real-science grounding (0-1); `departure` is the
+ * imaginary component, the fictional/nominal distance from an anchored zeroth (0-1).
+ * `zeroStatus` says whether the work anchors the challenge to a real zeroth.
+ */
+export interface PlaneSample {
+  readonly real: number;
+  readonly departure: number;
+  readonly zeroStatus: 'established' | 'not_established';
+}
+
+const plane = (real: number, departure: number, established = false): PlaneSample => ({
+  real,
+  departure,
+  zeroStatus: established ? 'established' : 'not_established',
+});
+
+/** Render a sample in 42i notation: real + departure i. */
+export const planeNotation = (sample: PlaneSample): string =>
+  `${sample.real.toFixed(2)}+${sample.departure.toFixed(2)}i`;
 
 /**
  * The eighteen editorial phases. The channel publishes no chapters; these boundaries are
@@ -167,6 +195,156 @@ export const generationShipHomecomingCaptionArtifacts = [
   },
 ];
 
+/**
+ * The challenges each side faces, sampled on the 42i plane.
+ *
+ * `real` is the real-science grounding; `departure` is the fictional/nominal distance;
+ * `zeroStatus` says whether the work anchors the challenge to a real zeroth. Every value
+ * is assigned by judgement, not measured. `notation` renders `real + departure i`.
+ */
+export const generationShipHomecomingPlaneChallenges = [
+  {
+    id: "ship_archive_not_access",
+    side: "ship",
+    keyframeId: "kf_0014_memory",
+    atSeconds: 806.0,
+    challenge: "Possession of the launch archive is not access to it; hardware wears out faster than the copper masters do.",
+    plane: plane(0.85, 0.3),
+    notation: "0.85+0.30i",
+    note: "The archive is a real object; its 1,000-year survival is the fictional departure. zero-status: not_established.",
+  },
+  {
+    id: "ship_frozen_archive",
+    side: "ship",
+    keyframeId: "kf_0022_language",
+    atSeconds: 1304.3,
+    challenge: "A frozen archive preserves one generation's pronunciation and cannot speak for ten; it fails as a translator.",
+    plane: plane(0.85, 0.3),
+    notation: "0.85+0.30i",
+    note: "Language drift is real; the sealed 1,000-year dictionary is the frame. zero-status: not_established.",
+  },
+  {
+    id: "ship_bone_loss",
+    side: "ship",
+    keyframeId: "kf_0070_science",
+    atSeconds: 3630.1,
+    challenge: "Tibial bone mass falls at roughly two decades of aging per few months in orbit.",
+    plane: plane(0.9, 0.15, true),
+    notation: "0.90+0.15i",
+    note: "Grounded in the ISS/T-Bone measurements the narration cites. zero-status: established.",
+  },
+  {
+    id: "ship_no_planetary_baseline",
+    side: "ship",
+    keyframeId: "kf_0074_science",
+    atSeconds: 3797.3,
+    challenge: "The 40th generation never laid down an earth-grade trabecular mesh, so there is no planetary baseline to recover toward.",
+    plane: plane(0.85, 0.35),
+    notation: "0.85+0.35i",
+    note: "The absence of a childhood baseline is the work's inference from real bone data. zero-status: not_established.",
+  },
+  {
+    id: "ship_closed_loop_leak",
+    side: "ship",
+    keyframeId: "kf_0084_engineering",
+    atSeconds: 4522.6,
+    challenge: "98% water recovery is not a closed circle but a slow, relentless leak that compounds over a millennium.",
+    plane: plane(0.9, 0.2, true),
+    notation: "0.90+0.20i",
+    note: "Grounded in the ECLSS figures; the 1,000-year extrapolation is the departure. zero-status: established.",
+  },
+  {
+    id: "ship_microbiome_divergence",
+    side: "ship",
+    keyframeId: "kf_0110_reflection",
+    atSeconds: 6005.8,
+    challenge: "A diverged microbiome cannot be inspected through a telescope or cleared by spinning a centrifuge faster.",
+    plane: plane(0.8, 0.3, true),
+    notation: "0.80+0.30i",
+    note: "Microbiome science is real; the 1,000-year divergence is the frame. zero-status: established.",
+  },
+  {
+    id: "earth_lost_paperwork",
+    side: "earth",
+    keyframeId: "kf_0016_memory",
+    atSeconds: 890.9,
+    challenge: "Earth lost the paperwork, the mission logs and eventually the shared memory that the launch happened.",
+    plane: plane(0.8, 0.4),
+    notation: "0.80+0.40i",
+    note: "The asymmetry is the work's premise; institutional forgetting is real, the 1,000-year completeness is not. zero-status: not_established.",
+  },
+  {
+    id: "earth_language_loss",
+    side: "earth",
+    keyframeId: "kf_0031_language",
+    atSeconds: 1776.5,
+    challenge: "Passive recordings cannot hold a living language still; Earth's side of the bridge has drifted too.",
+    plane: plane(0.8, 0.4),
+    notation: "0.80+0.40i",
+    note: "Language change is real; the symmetric loss over 1,000 years is the frame. zero-status: not_established.",
+  },
+  {
+    id: "earth_biosphere_oxygen",
+    side: "earth",
+    keyframeId: "kf_0089_science",
+    atSeconds: 4697.0,
+    challenge: "Biosphere 2's oxygen disappeared into the floor and walls within 16 months of sealing.",
+    plane: plane(0.9, 0.15, true),
+    notation: "0.90+0.15i",
+    note: "A measured closed-habitat failure. zero-status: established.",
+  },
+  {
+    id: "earth_apollo_quarantine",
+    side: "earth",
+    keyframeId: "kf_0146_science",
+    atSeconds: 7650.0,
+    challenge: "Apollo 11's quarantine chain is the real blueprint, and its 21-day rule cannot cover a 1,000-year separation.",
+    plane: plane(0.9, 0.15, true),
+    notation: "0.90+0.15i",
+    note: "The protocol is real; its insufficiency at this scale is the frame. zero-status: established.",
+  },
+  {
+    id: "earth_legal_vacuum",
+    side: "earth",
+    keyframeId: "kf_0180_law",
+    atSeconds: 9398.5,
+    challenge: "Earth's legal offices disagree: the ship is terrestrial property to one ministry and an unauthorized expedition to another.",
+    plane: plane(0.6, 0.45),
+    notation: "0.60+0.45i",
+    note: "The legal categories are real; the 1,000-year gap that breaks them is the frame. zero-status: not_established.",
+  },
+  {
+    id: "earth_political_caution",
+    side: "earth",
+    keyframeId: "kf_0200_reflection",
+    atSeconds: 10525.3,
+    challenge: "Caution pulls officials toward strict control while curiosity pulls them toward partnership, and no bridge works without trust on both sides.",
+    plane: plane(0.55, 0.5),
+    notation: "0.55+0.50i",
+    note: "The political dynamic is the work's reading; no instrument measures it. zero-status: not_established.",
+  },
+  {
+    id: "shared_bidirectional_quarantine",
+    side: "shared",
+    keyframeId: "kf_0176_reflection",
+    atSeconds: 9241.7,
+    challenge: "Quarantine is continuous medical negotiation, not an Apollo-style wait or total sterilization.",
+    plane: plane(0.8, 0.3),
+    notation: "0.80+0.30i",
+    note: "The bidirectional hazard is real; the negotiated protocol is the work's proposal. zero-status: not_established.",
+  },
+  {
+    id: "shared_recognition_gap",
+    side: "shared",
+    keyframeId: "kf_0193_law",
+    atSeconds: 10257.4,
+    challenge: "None of the 40 generations is a recognized legal person on Earth, so recognition is a precondition for every other bridge.",
+    plane: plane(0.65, 0.4),
+    notation: "0.65+0.40i",
+    note: "The status gap follows from the frame; no real legal order has decided it. zero-status: not_established.",
+  },
+];
+
 export const generationShipHomecomingUniverse = {
   universeId: GENERATION_SHIP_HOMECOMING_UNIVERSE_ID,
   type: UniverseType.SERIES,
@@ -204,6 +382,7 @@ export const generationShipHomecomingUniverse = {
       'Do not reproduce the audio or video. This module stores metadata, offsets and short quotations.',
       'Quotations are caption renderings, not a checked transcript. The two tracks are identical, so no wording has a cross-check.',
       'The work is fiction with a real-science spine; its scientific claims are the narration\'s account, not findings.',
+      'The 42i plane samples are assigned by judgement on a 0-1 scale; no instrument produces them.',
     ],
   },
 
@@ -387,6 +566,7 @@ export const generationShipHomecomingUniverse = {
         certainty: 0.8,
         precision: TimePrecision.SECOND,
         tags: ["memory", "engineering"],
+        plane: plane(0.85, 0.3),
         type: KeyframeType.PUBLIC_STATEMENT,
         description: "Surviving as an intact piece of metal is only half the requirement; possession of an archive is not access, because hardware wears out far faster than gold-plated copper.",
       },
@@ -407,6 +587,7 @@ export const generationShipHomecomingUniverse = {
         certainty: 0.8,
         precision: TimePrecision.SECOND,
         tags: ["memory", "thesis"],
+        plane: plane(0.8, 0.4),
         type: KeyframeType.PUBLIC_STATEMENT,
         description: "The asymmetry: the ship kept its launch-year records immaculate while the planet lost the paperwork, the mission logs, and eventually the shared memory that the launch had ever happened.",
       },
@@ -467,6 +648,7 @@ export const generationShipHomecomingUniverse = {
         certainty: 0.8,
         precision: TimePrecision.SECOND,
         tags: ["language", "thesis"],
+        plane: plane(0.85, 0.3),
         type: KeyframeType.PUBLIC_STATEMENT,
         description: "A frozen archive fails as an instant translator because language is not a machine part stored in grease; a dictionary sealed at departure preserves one generation's pronunciation in one specific decade.",
       },
@@ -557,6 +739,7 @@ export const generationShipHomecomingUniverse = {
         certainty: 0.8,
         precision: TimePrecision.SECOND,
         tags: ["language", "thesis"],
+        plane: plane(0.8, 0.4),
         type: KeyframeType.PUBLIC_STATEMENT,
         description: "In practice, passive recordings never hold a living language still; people speak the tongue of the neighbors they work beside on every shift, not the voices preserved in an archive room.",
       },
@@ -947,6 +1130,7 @@ export const generationShipHomecomingUniverse = {
         certainty: 0.8,
         precision: TimePrecision.SECOND,
         tags: ["science", "biology"],
+        plane: plane(0.9, 0.15, true),
         type: KeyframeType.PUBLIC_STATEMENT,
         description: "Astronauts lost tibial bone mass at a rate comparable to roughly two decades of normal aging on Earth in only a few months.",
       },
@@ -987,6 +1171,7 @@ export const generationShipHomecomingUniverse = {
         certainty: 0.8,
         precision: TimePrecision.SECOND,
         tags: ["science", "biology"],
+        plane: plane(0.85, 0.35),
         type: KeyframeType.PUBLIC_STATEMENT,
         description: "The 40th generation never laid down an earth-grade trabecular mesh, leaving their bones with no planetary baseline to recover toward.",
       },
@@ -1087,6 +1272,7 @@ export const generationShipHomecomingUniverse = {
         certainty: 0.8,
         precision: TimePrecision.SECOND,
         tags: ["engineering"],
+        plane: plane(0.9, 0.2, true),
         type: KeyframeType.PUBLIC_STATEMENT,
         description: "Yet in long-duration engineering, 98% is not a closed circle; it is a slow, relentless leak.",
       },
@@ -1137,6 +1323,7 @@ export const generationShipHomecomingUniverse = {
         certainty: 0.8,
         precision: TimePrecision.SECOND,
         tags: ["science", "engineering"],
+        plane: plane(0.9, 0.15, true),
         type: KeyframeType.PUBLIC_STATEMENT,
         description: "Biosphere 2 offers the real test: within 16 months of sealing the doors, its oxygen began disappearing into the floor and walls.",
       },
@@ -1347,6 +1534,7 @@ export const generationShipHomecomingUniverse = {
         certainty: 0.8,
         precision: TimePrecision.SECOND,
         tags: ["reflection", "biology"],
+        plane: plane(0.8, 0.3, true),
         type: KeyframeType.PUBLIC_STATEMENT,
         description: "Unlike radio lag or bone density, a microbiome cannot be inspected through a telescope or cleared by spinning a centrifuge faster.",
       },
@@ -1707,6 +1895,7 @@ export const generationShipHomecomingUniverse = {
         certainty: 0.8,
         precision: TimePrecision.SECOND,
         tags: ["science", "engineering"],
+        plane: plane(0.9, 0.15, true),
         type: KeyframeType.PUBLIC_STATEMENT,
         description: "NASA's answer was a continuous quarantine chain, the most famous real-world blueprint for returning crews, built for Apollo 11 in July 1969.",
       },
@@ -2007,6 +2196,7 @@ export const generationShipHomecomingUniverse = {
         certainty: 0.8,
         precision: TimePrecision.SECOND,
         tags: ["reflection", "science"],
+        plane: plane(0.8, 0.3),
         type: KeyframeType.PUBLIC_STATEMENT,
         description: "The answer to the biological question is neither an Apollo-style wait nor total sterilization, but quarantine as continuous medical negotiation: shared mapping, bilateral immunization, staged acclimation and double-barrier containment, held shift by shift.",
       },
@@ -2047,6 +2237,7 @@ export const generationShipHomecomingUniverse = {
         certainty: 0.8,
         precision: TimePrecision.SECOND,
         tags: ["law", "politics"],
+        plane: plane(0.6, 0.45),
         type: KeyframeType.PUBLIC_STATEMENT,
         description: "Earth's legal offices pull in incompatible directions: one ministry calls the ship terrestrial property, an overdue expedition subject to salvage or heritage codes; another says no government now on the map built the hull or holds a record of authorizing the launch.",
       },
@@ -2177,6 +2368,7 @@ export const generationShipHomecomingUniverse = {
         certainty: 0.8,
         precision: TimePrecision.SECOND,
         tags: ["law", "politics"],
+        plane: plane(0.65, 0.4),
         type: KeyframeType.PUBLIC_STATEMENT,
         description: "Step into Earth's databases and none of those 40 generations is a recognized legal person, forcing governments to choose among three ways of seeing the ship.",
       },
@@ -2247,6 +2439,7 @@ export const generationShipHomecomingUniverse = {
         certainty: 0.8,
         precision: TimePrecision.SECOND,
         tags: ["reflection"],
+        plane: plane(0.55, 0.5),
         type: KeyframeType.PUBLIC_STATEMENT,
         description: "Caution pulls some officials toward strict control and curiosity pulls others toward partnership, but no technical bridge operates without active trust on both sides.",
       },
@@ -2894,6 +3087,23 @@ export const generationShipHomecomingUniverse = {
      * not track disagreements.
      */
     captionArtifacts: generationShipHomecomingCaptionArtifacts,
+
+    /**
+     * The 42i reading of the challenges each side faces. Every value is assigned by
+     * judgement, not measured; `notation` is `real + departure i`.
+     */
+    planeReading: {
+      notation: 'real + i·departure',
+      realMeans:
+        '0 = pure frame, 1 = an established instrument or measurement grounds the challenge',
+      departureMeans:
+        '0 = literal, 1 = entirely nominal: the part of the challenge that exists only because the work is fiction',
+      zeroStatus:
+        'established when the work cites a real zeroth (ISS, Apollo 11, Biosphere 2); not_established when the challenge exists only in the fiction',
+      assigned: 'compiler-assigned by judgement; not a measurement',
+      challenges: generationShipHomecomingPlaneChallenges.length,
+    },
+    planeChallenges: generationShipHomecomingPlaneChallenges,
 
     verification: {
       performed: '2026-11-29',
