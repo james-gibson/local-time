@@ -29,6 +29,7 @@ import { seanDuffysFaaFiascoUniverse } from './sean-duffys-faa-fiasco';
 import { americaHasAChristianNationalistProblemUniverse } from './america-has-a-christian-nationalist-problem';
 import { politicsChatNovember192026Universe } from './politics-chat-november-19-2026';
 import { theTruckStopsAreAwfullyQuietTheseDaysUniverse } from './the-truck-stops-are-awfully-quiet-these-days';
+import { generationShipHomecomingUniverse } from './what-if-a-generation-ship-came-home';
 
 /**
  * The `youtube/` namespace barrel.
@@ -84,6 +85,7 @@ export const youtubeUniverses: Universe[] = [
   americaHasAChristianNationalistProblemUniverse,
   politicsChatNovember192026Universe,
   theTruckStopsAreAwfullyQuietTheseDaysUniverse,
+  generationShipHomecomingUniverse,
 ];
 
 export {
@@ -357,3 +359,13 @@ export {
   THE_TRUCK_STOPS_ARE_AWFULLY_QUIET_THESE_DAYS_PUBLISHED,
   THE_TRUCK_STOPS_ARE_AWFULLY_QUIET_THESE_DAYS_RUNTIME_SECONDS,
 } from './the-truck-stops-are-awfully-quiet-these-days';
+
+export {
+  generationShipHomecomingUniverse,
+  generationShipHomecomingPhases,
+  generationShipHomecomingCaptionArtifacts,
+  generationShipHomecomingPresumedAnchors,
+  GENERATION_SHIP_HOMECOMING_UNIVERSE_ID,
+  GENERATION_SHIP_HOMECOMING_PUBLISHED,
+  GENERATION_SHIP_HOMECOMING_RUNTIME_SECONDS,
+} from './what-if-a-generation-ship-came-home';
