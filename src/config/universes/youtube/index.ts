@@ -9,6 +9,7 @@ import { texasPaulTtsuMailersUniverse } from './texas-paul-ttsu-mailers';
 import { beckDoublespeakUniverse } from './beck-doublespeak';
 import { dreyTheranosUniverse } from './drey-theranos';
 import { cartoonPhysicsUniverse } from './cartoon-physics';
+import { digitalCoupUniverse } from './digital-coup';
 import { anchorWatchSeriesUniverse } from './anchor-watch';
 import { anchorWatchHegseth20261026Universe } from './anchor-watch-2026-10-26';
 
@@ -19,10 +20,12 @@ import { anchorWatchHegseth20261026Universe } from './anchor-watch-2026-10-26';
  * the drift between their runtimes — plus the transcription record for the passage the
  * response replays, a reading-order map of the pamphlet that passage reads aloud, the
  * doublespeak cut of that passage, one publication-anchored video
- * essay whose keyframes are absolute instants inside its own runtime, and one essay whose
- * five chapters and nineteen keyframes are measured offsets from its auto-caption track.
- * The drift is not a universe either: it is the *relation* between the two clocks, so it
- * lives with them (see `beck-responder-clocks.ts` and `src/utils/clock-drift.ts`), and the
+ * essay whose keyframes are absolute instants inside its own runtime, one essay whose
+ * five chapters and nineteen keyframes are measured offsets from its auto-caption track,
+ * and one TED talk whose ten published chapters and thirty-five keyframes are measured
+ * offsets from its caption tracks. The drift is not a universe either: it is the *relation*
+ * between the two clocks, so it lives with them (see `beck-responder-clocks.ts` and
+ * `src/utils/clock-drift.ts`), and the
  * transcript hangs off the pair because every line of it is addressed on one or both of
  * those clocks.
  *
@@ -39,6 +42,7 @@ export const youtubeUniverses: Universe[] = [
   dreyTheranosUniverse,
   texasPaulTtsuMailersUniverse,
   cartoonPhysicsUniverse,
+  digitalCoupUniverse,
   anchorWatchSeriesUniverse,
   anchorWatchHegseth20261026Universe,
 ];
@@ -126,6 +130,15 @@ export {
   CARTOON_PHYSICS_PUBLISHED,
   CARTOON_PHYSICS_RUNTIME_SECONDS,
 } from './cartoon-physics';
+
+export {
+  digitalCoupUniverse,
+  digitalCoupChapters,
+  digitalCoupCaptionArtifacts,
+  DIGITAL_COUP_UNIVERSE_ID,
+  DIGITAL_COUP_PUBLISHED,
+  DIGITAL_COUP_RUNTIME_SECONDS,
+} from './digital-coup';
 
 export {
   anchorWatchSeriesUniverse,
