@@ -162,4 +162,68 @@ describe('Claude Code session 85984c52 (personal:claude_code_42i_session:2026)',
         expect(metadata.cultural_significance).toBeGreaterThan(0);
         expect(metadata.cultural_significance).toBeLessThan(0.9);
     });
+
+    test('the cost is projected from measured tokens, and the parts reconcile', () => {
+        const cost = metadata.apiCost;
+        expect(cost.responses).toBe(2313);
+        expect(cost.tokens.output).toBe(1_417_185);
+        expect(cost.tokens.cacheRead).toBe(240_786_342);
+        expect(cost.estimatedUsd).toBeCloseTo(92.36, 2);
+
+        // The rate table travels with the number, or the number is unreproducible.
+        expect(cost.pricingBasis.rates).toHaveLength(3);
+        expect(cost.pricingBasis.rates.map((r) => r.model)).toEqual(
+            expect.arrayContaining([
+                'claude-haiku-4-5-20251001',
+                'claude-sonnet-4-6',
+                'claude-opus-4-6',
+            ]),
+        );
+        expect(cost.pricingBasis.caveats.join(' ')).toMatch(/not a billed amount/i);
+
+        // Each breakdown must reconstruct the total, within rounding.
+        const source = cost.bySource.main + cost.bySource.subagents + cost.bySource.compaction;
+        expect(source).toBeCloseTo(cost.estimatedUsd, 3);
+        const model = cost.byModel.reduce((sum, row) => sum + row.estimatedUsd, 0);
+        expect(model).toBeCloseTo(cost.estimatedUsd, 3);
+        const phase = cost.byPhase.reduce((sum, row) => sum + row.estimatedUsd, 0);
+        expect(phase).toBeCloseTo(cost.estimatedUsd, 3);
+
+        // Token totals are the sum of the model rows, not a separate restatement.
+        for (const field of ['input', 'output', 'cacheRead', 'cacheWrite5m'] as const) {
+            const summed = cost.byModel.reduce((sum, row) => sum + row[field], 0);
+            expect([field, summed]).toEqual([field, cost.tokens[field]]);
+        }
+
+        // The three churn days cost more than the loop they are remembered for.
+        const churn = cost.byPhase.find((p) => p.segmentId === 'context_churn');
+        const loop = cost.byPhase.find((p) => p.segmentId === 'rung_threshold_loop');
+        const fix = cost.byPhase.find((p) => p.segmentId === 'resolution');
+        expect(churn?.estimatedUsd ?? 0).toBeGreaterThan(loop?.estimatedUsd ?? 0);
+        expect(loop?.estimatedUsd ?? 0).toBeGreaterThan(fix?.estimatedUsd ?? 0);
+    });
+
+    test('the projects after the session are dated, and only two claim descent', () => {
+        const projects = metadata.projectsSpawnedAfter;
+        const verified = projects.filter((project) => project.lineageVerified);
+        expect(verified.map((project) => project.name)).toEqual(['isotope', 'lab-safety']);
+
+        for (const project of verified) {
+            // Both were born the day after the session closed.
+            expect(project.bornAt.startsWith('2026-04-04')).toBe(true);
+            expect(project.firstCommitAt).not.toBeNull();
+            expect(project.firstCommit).not.toBeNull();
+            expect(project.evidence.length).toBeGreaterThanOrEqual(2);
+        }
+
+        const isotope = verified.find((project) => project.name === 'isotope');
+        expect(isotope?.relation).toMatch(/internal\/isotope/);
+        expect(isotope?.evidence.join(' ')).toMatch(/42i capability lattice/);
+
+        // Unverified directories are recorded with a birth time and no lineage claim.
+        for (const project of projects.filter((p) => !p.lineageVerified)) {
+            expect(project.firstCommitAt).toBeNull();
+            expect(project.relation).toMatch(/not (claimed|a descendant)|not as a descendant/i);
+        }
+    });
 });
