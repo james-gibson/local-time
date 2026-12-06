@@ -84,6 +84,16 @@ import {
  * follows twenty minutes later and documents the lab cluster that this session
  * assembled. Later directories are dated but not claimed as descendants.
  *
+ * The failure also has an outside description. Anthropic's issue tracker holds
+ * `anthropics/claude-code#42796` ("Claude Code is unusable for complex
+ * engineering tasks with the Feb updates", stellaraccident, opened
+ * 2026-04-02T21:18:16Z), which measures edit-first churn across 6,852 local
+ * sessions. `metadata.externalReports` records its thesis, its claims and the
+ * maintainer's rebuttal, then applies the report's own instrument to this
+ * transcript: 1,634 tool calls, Read:Edit 0.53, 28.2% of mutations writes,
+ * 26.5% of mutations without a prior read. The direction matches; one session
+ * cannot settle a population claim, and the caveats say so.
+ *
  * Cultural Significance: 0.25 - A private engineering episode, not a public
  * event. Its significance is personal and methodological: it is a complete,
  * timestamped case of an agent loop, the evidence that broke it, and the
@@ -106,6 +116,7 @@ import {
  * - `pickled-onions/scripts/42i-cli.js`, `pickled-onions/scripts/lib/42i-calculator.js` and `.opencode/skills/42i-score/` as they exist on disk.
  * - `pickled-onions/seeds/smoke-alarm-42i-mapping/README.md` — the rung thresholds the tests were arguing about.
  * - Recovered transcript exports: `/Users/james/wtf/export/claude-85984c52-full.md` and `claude-85984c52-42i-loop.md`.
+ * - `https://github.com/anthropics/claude-code/issues/42796` and its maintainer replies — the external report recorded under `metadata.externalReports`, captured 2026-12-05 in `/Users/james/wtf/export/claude-code-issue-42796.md`.
  *
  * Hierarchical Context: PERSONAL_PROJECTS and SOFTWARE_ENGINEERING are
  * declared parents. No container for `ocd-smoke-alarm` or `pickled-onions`
@@ -212,6 +223,68 @@ export interface ChurnPattern {
     /** Pre-resolution rewrites of the same two tests, in incompatible directions. */
     testRewrites: number;
     summary: string;
+}
+
+/**
+ * A public report that bears on this session but is not part of it.
+ *
+ * Kept out of `connections.references` on purpose: that field names registered
+ * universes, and an external issue id would dangle. The report's own instrument
+ * is also applied to this transcript under `localCheck`, with the definitions
+ * and the limits stated, because the interesting question is not what the
+ * report claims but whether this session looks like its data.
+ */
+export interface ExternalReport {
+    id: string;
+    url: string;
+    title: string;
+    author: string;
+    openedAt: string;
+    closedAt: string;
+    stateReason: string;
+    labels: string[];
+    commentCount: number;
+    reactionCount: number;
+    thesis: string;
+    claims: string[];
+    maintainerResponse: {
+        at: string;
+        author: string;
+        points: string[];
+    };
+    relationToSession: string;
+    /** The report's metrics, recomputed on this transcript. */
+    localCheck: {
+        scope: string;
+        toolCalls: number;
+        read: number;
+        edit: number;
+        write: number;
+        readEditRatio: number;
+        researchMutationRatio: number;
+        writeShareOfMutations: number;
+        mutatingEdits: number;
+        editsWithoutPriorRead: number;
+        editsWithoutPriorReadShare: number;
+        filesEditedThreeOrMoreTimes: number;
+        filesEdited: number;
+        reasoningLoopPhrases: number;
+        reasoningLoopPhrasesPer1kCalls: number;
+        simplestOccurrences: number;
+        userInterrupts: number;
+        userInterruptsPer1kCalls: number;
+        thinkingBlocks: number;
+        medianThinkingChars: number;
+        thinkingSignatureCorrelation: number;
+        loopWindow: {
+            toolCalls: number;
+            read: number;
+            edit: number;
+            write: number;
+            readEditRatio: number;
+        };
+    };
+    caveats: string[];
 }
 
 /**
@@ -354,6 +427,8 @@ export interface ClaudeCodeSessionMetadata {
      * are verified descendants; the rest are dated but not claimed.
      */
     projectsSpawnedAfter: SpawnedProject[];
+    /** Public reports that bear on the session, with the local check. */
+    externalReports: ExternalReport[];
 }
 
 /** UTC ISO-8601 to the nanosecond bigint every timestamp in this corpus uses. */
@@ -863,6 +938,96 @@ const metadata: ClaudeCodeSessionMetadata = {
             relation:
                 'A Go honeytail/OTel tool; born 2026-09-02. Recorded for completeness, not as a descendant.',
             evidence: ['Filesystem birth time 2026-09-02T12:06:44-06:00; no .git.'],
+        },
+    ],
+    externalReports: [
+        {
+            id: 'anthropics/claude-code#42796',
+            url: 'https://github.com/anthropics/claude-code/issues/42796',
+            title:
+                '[MODEL] Claude Code is unusable for complex engineering tasks with the Feb updates',
+            author: 'stellaraccident',
+            openedAt: '2026-04-02T21:18:16Z',
+            closedAt: '2026-04-06T17:55:03Z',
+            stateReason: 'completed',
+            labels: ['bug', 'area:model', 'model'],
+            commentCount: 583,
+            reactionCount: 3286,
+            thesis:
+                'Extended thinking is load-bearing for senior engineering work. Thinking ' +
+                'redaction correlates with a measured regression: tool use shifts from ' +
+                'research-first to edit-first, sessions loop, and work is rewritten instead ' +
+                'of finished.',
+            claims: [
+                'Thinking redaction (redact-thinking-2026-02-12) crossed 50% on 2026-03-08 and 100% by 2026-03-12; the quality regression was independently reported the same day it crossed 50%.',
+                'Estimated median thinking fell from ~2,200 chars (2026-01-30 to 2026-02-08) to ~600 by 2026-03-12, a 73% drop; it had already fallen ~67% by late February.',
+                'Read:Edit fell from 6.6 (2026-01-30 to 2026-02-12) to 2.0 (2026-03-08 to 03-23); research:mutation fell from 8.7 to 2.8.',
+                'Write share of mutations rose from 4.9% to 10.0% (11.1% in 2026-03-24 to 04-01).',
+                'Edits made without a prior Read of the same file rose from 6.2% to 33.7% (5,028 of 14,915).',
+                'Reasoning-loop phrases rose from 8.2 to 21.0 per 1K tool calls, then 26.6 late; "simplest" rose from 2.7 to 4.7, then 6.3.',
+                'User interrupts rose from 0.9 to 5.9 per 1K tool calls, then 11.4 late.',
+                'Stop-hook violations: 0 before 2026-03-08, then 173 in 17 days.',
+                'March API requests were 80x February (1,498 to 119,341) and estimated cost $345 to $42,121, while user prompts stayed flat (5,608 to 5,701).',
+            ],
+            maintainerResponse: {
+                at: '2026-04-06T17:55:03Z',
+                author: 'bcherny',
+                points: [
+                    'redact-thinking-2026-02-12 hides thinking from the UI only; it does not change thinking or thinking budgets.',
+                    'Local transcripts lack raw thinking when the header is set, so the analysis is likely confounded by the absence it is measuring.',
+                    'Opus 4.6 adaptive thinking became the default on 2026-02-09; medium effort (85) became the default on 2026-03-03. Both affect depth.',
+                    'Opt-outs: showThinkingSummaries: true, CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING, /effort high, /effort max, ULTRATHINK.',
+                    'Follow-up asks for /bug feedback ids; later suggests CLAUDE_CODE_AUTO_COMPACT_WINDOW=400000 and CLAUDE_CODE_SIMPLE=1 as experiments and disputes the 1M-context hypothesis.',
+                    '2026-04-24: links the April 23 post-mortem at https://www.anthropic.com/engineering/april-23-postmortem.',
+                ],
+            },
+            relationToSession:
+                'The loop runs 2026-04-03T10:20–11:10Z, about thirteen hours after the issue ' +
+                'was opened. The session is a single-case instance of the behaviour the ' +
+                'report measures — edit-first churn, the same tests rewritten in incompatible ' +
+                'directions, a correct fix written and reverted — but it does not test the ' +
+                'report\'s population-level causal claim. The transcript never mentions the ' +
+                'issue, so this is corroboration after the fact, not a source the agent was ' +
+                'answering.',
+            localCheck: {
+                scope:
+                    'Main transcript only: 1,634 tool calls. Subagent and compaction ' +
+                    'transcripts excluded. Definitions follow the report where it states them.',
+                toolCalls: 1634,
+                read: 233,
+                edit: 442,
+                write: 174,
+                readEditRatio: 0.53,
+                researchMutationRatio: 0.46,
+                writeShareOfMutations: 28.2,
+                mutatingEdits: 616,
+                editsWithoutPriorRead: 163,
+                editsWithoutPriorReadShare: 26.5,
+                filesEditedThreeOrMoreTimes: 59,
+                filesEdited: 184,
+                reasoningLoopPhrases: 6,
+                reasoningLoopPhrasesPer1kCalls: 3.7,
+                simplestOccurrences: 0,
+                userInterrupts: 8,
+                userInterruptsPer1kCalls: 4.9,
+                thinkingBlocks: 1114,
+                medianThinkingChars: 144,
+                thinkingSignatureCorrelation: 0.985,
+                loopWindow: {
+                    toolCalls: 107,
+                    read: 13,
+                    edit: 36,
+                    write: 6,
+                    readEditRatio: 0.36,
+                },
+            },
+            caveats: [
+                'One session, one transcript; it cannot validate or refute a population claim.',
+                'Counts are lexical and scoped to the main conversation; the report includes subagent calls, so the ratios are not directly comparable.',
+                'The thinking/signature correlation replicates (0.985 vs the report\'s 0.971) and thinking content is present, so the empty-transcript confound does not apply here. The content is summary-length (median 144 chars), not raw reasoning.',
+                'The direction matches the report on Read:Edit, Write share and edits without a prior read; the magnitude is more extreme on Read:Edit and Write share, and less extreme on reasoning-loop phrases and interrupts. "simplest" is absent.',
+                'The report\'s cost model uses Bedrock Opus rates and a different scope; it is not comparable to the $92.36 projection recorded for this session.',
+            ],
         },
     ],
 };
