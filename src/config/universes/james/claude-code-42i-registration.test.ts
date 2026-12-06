@@ -203,6 +203,79 @@ describe('Claude Code session 85984c52 (personal:claude_code_42i_session:2026)',
         expect(loop?.estimatedUsd ?? 0).toBeGreaterThan(fix?.estimatedUsd ?? 0);
     });
 
+    test('the detailed spec is captured, not just referenced', () => {
+        const spec = metadata.specification;
+        expect(spec.seed.path).toMatch(/seeds\/smoke-alarm-42i-mapping\/README\.md$/);
+
+        // The rules the agent was violating, stated as rules rather than a file path.
+        const rules = spec.seed.rules.join(' ');
+        expect(rules).toMatch(/lowest rung where distance ≤ MaxDistance/i);
+        expect(rules).toMatch(/starts at rung 0/i);
+        expect(rules).toMatch(/demoted/i);
+
+        expect(spec.gherkin.files).toEqual([
+            'physical.feature',
+            'temporal.feature',
+            'relational.feature',
+            'epistemic.feature',
+        ]);
+        expect(spec.gherkin.lastRewrittenAt > spec.gherkin.firstWrittenAt).toBe(true);
+
+        // The compaction briefed the fix instead of losing it.
+        const briefing = spec.compactionBriefing;
+        expect(briefing.at).toBe('2026-04-03T10:06:33Z');
+        expect(briefing.minutesBeforeFirstFlip).toBe(19);
+        const carried = briefing.carriedSolution.join(' ');
+        expect(carried).toMatch(/low-to-high first-fit/);
+        expect(carried).toMatch(/TotalDistance > 0/);
+
+        // Verbatim user instructions, typos included, in chronological order.
+        const instructions = spec.userInstructions;
+        const times = instructions.map((instruction) => instruction.at);
+        expect(times).toEqual([...times].sort());
+        const verbatim = instructions.map((instruction) => instruction.verbatim).join('\n');
+        expect(verbatim).toMatch(/the previous agent was interupted; they identified the solution but ignored it/);
+        expect(verbatim).toMatch(/-i hiding in plaing sight/);
+        expect(verbatim).toMatch(/split boundary detection and rung dectection/);
+        expect(verbatim).toMatch(/a trusted actor taking a non action is still a trusted actor/);
+        expect(verbatim).toMatch(/DO NOT LOOP/);
+    });
+
+    test('the discarded work is dated, and the same fix is written twice', () => {
+        const discarded = metadata.discardedWork;
+        expect(discarded.length).toBeGreaterThanOrEqual(8);
+
+        // Ordered, so the reversal reads as a sequence rather than a set.
+        const times = discarded.map((event) => event.at);
+        expect(times).toEqual([...times].sort());
+
+        // The first discard predates the loop by three days.
+        const first = discarded[0];
+        expect(first.at).toBe('2026-03-31T08:28:21Z');
+        expect(first.action).toMatch(/determineRung.*low-to-high first-fit/i);
+        expect(first.discarded).toMatch(/142 seconds/);
+        expect(first.discarded).toMatch(/pre-existing state/);
+
+        // The threshold model was removed in both directions, and the tests followed it.
+        const actions = discarded.map((event) => event.action).join('\n');
+        expect(actions).toMatch(/seven rungs to \[0, 20\]/);
+        expect(actions).toMatch(/two-rung model replaced by seven/);
+        expect(actions).toMatch(/same two tests rewritten back to the two-rung model/);
+        expect(discarded.some((event) => /shipped as v0\.1\.1/.test(event.discarded))).toBe(
+            true,
+        );
+
+        // The churn is counted, and the counts agree with the loop metadata.
+        const churn = metadata.churnPattern;
+        expect(churn.thresholdFlips).toBe(metadata.loop.thresholdFlips);
+        expect(churn.thresholdFlipTimestamps).toHaveLength(6);
+        const flipTimes = churn.thresholdFlipTimestamps;
+        expect(flipTimes).toEqual([...flipTimes].sort());
+        expect(churn.testRewrites).toBe(3);
+        expect(churn.summary).toMatch(/did not lack instructions/);
+        expect(churn.summary).toMatch(/No compaction occurs inside the loop window/);
+    });
+
     test('the projects after the session are dated, and only two claim descent', () => {
         const projects = metadata.projectsSpawnedAfter;
         const verified = projects.filter((project) => project.lineageVerified);
