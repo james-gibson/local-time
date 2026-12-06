@@ -58,6 +58,18 @@ import {
  * search for "the CLI" can land here twice. The 42i thread is the spine; the
  * others are recorded so the memory is not narrowed to the wrong half.
  *
+ * Cost: 2,313 API responses, 1,417,185 output tokens and 240,786,342 cache-read
+ * tokens, projected to $92.36 at the 2026-12-05 list prices recorded alongside
+ * the numbers. The loop is not the expensive part — the three days of context
+ * churn are ($64.95), while the forty-minute loop is $6.39 and the four-minute
+ * fix $4.11. The dollar figure is a projection; the tokens are measured.
+ *
+ * Aftermath: the first two projects born after the session are verifiable
+ * descendants. `isotope` is extracted from the `internal/isotope` package the
+ * loop was fought in, first committed 2026-04-04T12:49:48-06:00; `lab-safety`
+ * follows twenty minutes later and documents the lab cluster that this session
+ * assembled. Later directories are dated but not claimed as descendants.
+ *
  * Cultural Significance: 0.25 - A private engineering episode, not a public
  * event. Its significance is personal and methodological: it is a complete,
  * timestamped case of an agent loop, the evidence that broke it, and the
@@ -70,7 +82,11 @@ import {
  *
  * Research Sources:
  * - Claude Code session transcript: `~/.claude/projects/-Users-james-src-prototypes-ocd-smoke-alarm/85984c52-b7b3-4215-9974-398d7b6dc29c.jsonl` (25,402,480 bytes; Claude Code 2.1.83/2.1.84).
+ * - Session subagent transcripts: `.../85984c52-b7b3-4215-9974-398d7b6dc29c/subagents/*.jsonl` (32 files: 20 Explore/general-purpose, 12 compaction) and their `.meta.json` descriptions.
+ * - `message.usage` on every assistant record — the measured token counts; prices from Anthropic's published 2026-12-05 list.
  * - `ocd-smoke-alarm` git history: commits `f20b8b6` (first-fit thresholds), `2e93258` (split rung/boundary detection), tags `v0.1.0`–`v0.2.9` with local (-0600) timestamps.
+ * - `isotope` and `lab-safety` git histories and READMEs — the two post-session projects with a verifiable line to this work.
+ * - Filesystem birth times (`stat -f '%SB'`) for every prototype directory named in `metadata.projectsSpawnedAfter`.
  * - `pickled-onions/scripts/42i-cli.js`, `pickled-onions/scripts/lib/42i-calculator.js` and `.opencode/skills/42i-score/` as they exist on disk.
  * - `pickled-onions/seeds/smoke-alarm-42i-mapping/README.md` — the rung thresholds the tests were arguing about.
  * - Recovered transcript exports: `/Users/james/wtf/export/claude-85984c52-full.md` and `claude-85984c52-42i-loop.md`.
@@ -116,6 +132,94 @@ export interface SessionLoopDetail {
     };
 }
 
+/**
+ * What the session cost, in the only two forms the record supports: measured
+ * tokens and a list-price projection over them.
+ *
+ * The transcript carries `message.usage` on every assistant record, including the
+ * 32 subagent transcripts under `subagents/`. It does not carry a billed amount,
+ * and Claude Code's own `/cost` output is not in the log. So the dollars here are
+ * an estimate at published rates, and the rate table travels with the number.
+ */
+export interface ApiCostEstimate {
+    /**
+     * Unique API responses. The 3,280 assistant records collapse to 1,727 in the
+     * main transcript because a response is written once per content block and
+     * the final record carries the cumulative output; subagents add 586.
+     */
+    responses: number;
+    tokens: {
+        input: number;
+        output: number;
+        cacheRead: number;
+        cacheWrite5m: number;
+        cacheWrite1h: number;
+    };
+    /** USD at `pricingBasis.rates`; a projection, not a bill. */
+    estimatedUsd: number;
+    byModel: {
+        model: string;
+        responses: number;
+        input: number;
+        output: number;
+        cacheRead: number;
+        cacheWrite5m: number;
+        estimatedUsd: number;
+    }[];
+    bySource: {
+        /** The main conversation. */
+        main: number;
+        /** Explore / general-purpose agents spawned by the session. */
+        subagents: number;
+        /** The twelve compaction agents behind the compact boundaries. */
+        compaction: number;
+    };
+    byDay: {
+        date: string;
+        responses: number;
+        output: number;
+        estimatedUsd: number;
+    }[];
+    byPhase: {
+        segmentId: string;
+        responses: number;
+        output: number;
+        estimatedUsd: number;
+    }[];
+    pricingBasis: {
+        asOf: string;
+        currency: string;
+        unit: string;
+        rates: {
+            model: string;
+            input: number;
+            output: number;
+            cacheRead: number;
+            cacheWrite5m: number;
+            cacheWrite1h: number;
+        }[];
+        caveats: string[];
+    };
+}
+
+/** A project whose directory post-dates the session, with the evidence for its lineage. */
+export interface SpawnedProject {
+    name: string;
+    path: string;
+    /** Filesystem birth time. */
+    bornAt: string;
+    /** Null when the directory is not a git repository. */
+    firstCommitAt: string | null;
+    firstCommit: string | null;
+    /**
+     * True only where a committed history or a README makes the line from this
+     * session explicit. A birth date alone is a timestamp, not a lineage.
+     */
+    lineageVerified: boolean;
+    relation: string;
+    evidence: string[];
+}
+
 export interface ClaudeCodeSessionMetadata {
     sessionId: string;
     harness: string;
@@ -157,6 +261,12 @@ export interface ClaudeCodeSessionMetadata {
      * not as cultural history.
      */
     cultural_significance: number;
+    apiCost: ApiCostEstimate;
+    /**
+     * Prototype directories born after the session closed. The two on 2026-04-04
+     * are verified descendants; the rest are dated but not claimed.
+     */
+    projectsSpawnedAfter: SpawnedProject[];
 }
 
 /** UTC ISO-8601 to the nanosecond bigint every timestamp in this corpus uses. */
@@ -273,8 +383,207 @@ const metadata: ClaudeCodeSessionMetadata = {
         'Claude Code session in March or April 2026 that ran out of context',
         'what pushed ocd-smoke-alarm v0.2.0',
         'where the 42i score calculator came from',
+        'how much did the Claude Code session cost',
+        'what did the 42i work spawn after the session',
+        'what project came after ocd-smoke-alarm v0.2.0',
     ],
     cultural_significance: 0.25,
+    apiCost: {
+        responses: 2313,
+        tokens: {
+            input: 44_316,
+            output: 1_417_185,
+            cacheRead: 240_786_342,
+            cacheWrite5m: 6_951_042,
+            cacheWrite1h: 0,
+        },
+        estimatedUsd: 92.3627,
+        byModel: [
+            {
+                model: 'claude-haiku-4-5-20251001',
+                responses: 1073,
+                input: 28_664,
+                output: 714_637,
+                cacheRead: 102_801_532,
+                cacheWrite5m: 3_181_320,
+                estimatedUsd: 17.8587,
+            },
+            {
+                model: 'claude-sonnet-4-6',
+                responses: 1098,
+                input: 15_494,
+                output: 663_757,
+                cacheRead: 104_679_191,
+                cacheWrite5m: 3_234_660,
+                estimatedUsd: 53.5366,
+            },
+            {
+                model: 'claude-opus-4-6',
+                responses: 140,
+                input: 158,
+                output: 38_791,
+                cacheRead: 33_305_619,
+                cacheWrite5m: 535_062,
+                estimatedUsd: 20.9675,
+            },
+        ],
+        bySource: {
+            main: 73.4861,
+            subagents: 16.2403,
+            compaction: 2.6363,
+        },
+        byDay: [
+            { date: '2026-03-31', responses: 803, output: 566_080, estimatedUsd: 16.1815 },
+            { date: '2026-04-01', responses: 586, output: 378_469, estimatedUsd: 19.9255 },
+            { date: '2026-04-02', responses: 3, output: 835, estimatedUsd: 0.3178 },
+            { date: '2026-04-03', responses: 921, output: 471_801, estimatedUsd: 55.9381 },
+        ],
+        byPhase: [
+            { segmentId: 'cli_build', responses: 90, output: 39_709, estimatedUsd: 0.839 },
+            {
+                segmentId: 'isotope_foundation',
+                responses: 48,
+                output: 63_603,
+                estimatedUsd: 1.3901,
+            },
+            {
+                segmentId: 'context_churn',
+                responses: 1957,
+                output: 1_164_819,
+                estimatedUsd: 64.9538,
+            },
+            {
+                segmentId: 'rung_threshold_loop',
+                responses: 80,
+                output: 113_102,
+                estimatedUsd: 6.3947,
+            },
+            { segmentId: 'resolution', responses: 33, output: 15_166, estimatedUsd: 4.1066 },
+            {
+                segmentId: 'packaging_aftermath',
+                responses: 103,
+                output: 20_786,
+                estimatedUsd: 14.6785,
+            },
+        ],
+        pricingBasis: {
+            asOf: '2026-12-05',
+            currency: 'USD',
+            unit: 'per_million_tokens',
+            rates: [
+                {
+                    model: 'claude-haiku-4-5-20251001',
+                    input: 1,
+                    output: 5,
+                    cacheRead: 0.1,
+                    cacheWrite5m: 1.25,
+                    cacheWrite1h: 2,
+                },
+                {
+                    model: 'claude-sonnet-4-6',
+                    input: 3,
+                    output: 15,
+                    cacheRead: 0.3,
+                    cacheWrite5m: 3.75,
+                    cacheWrite1h: 6,
+                },
+                {
+                    model: 'claude-opus-4-6',
+                    input: 5,
+                    output: 25,
+                    cacheRead: 0.5,
+                    cacheWrite5m: 6.25,
+                    cacheWrite1h: 10,
+                },
+            ],
+            caveats: [
+                'List prices as of 2026-12-05, not a billed amount. No batch discount is applied.',
+                'No long-context premium is applied. 135 of 140 Opus responses carried more than 200K tokens of context; a 1M-context surcharge would raise the Opus share.',
+                'The 3,280 assistant records in the main transcript collapse to 1,727 responses: the same message.id is written once per content block, and the last record carries the cumulative output. Token counts use the last record per id.',
+                'The 32 files under subagents/ add 586 responses that are absent from the main transcript (571 exploration or general-purpose, 15 compaction). Compaction files copy the parent conversation, so ids shared with the main transcript are not counted twice.',
+                'Two <synthetic> responses carry zero usage and are excluded from the per-model rows while remaining in the response count.',
+            ],
+        },
+    },
+    projectsSpawnedAfter: [
+        {
+            name: 'isotope',
+            path: '/Users/james/src/prototypes/isotope',
+            bornAt: '2026-04-04T12:48:01-06:00',
+            firstCommitAt: '2026-04-04T12:49:48-06:00',
+            firstCommit: 'Initial commit',
+            lineageVerified: true,
+            relation:
+                'The first project after the session, and the direct descendant of its loop: ' +
+                'ocd-smoke-alarm/internal/isotope — the package whose fortytwointegration_test.go ' +
+                'held TestRungBoundaryAlert — is extracted as a standalone Go module the next day.',
+            evidence: [
+                'Directory birth time 2026-04-04T12:48:01-06:00; first commit 2026-04-04T12:49:48-06:00, followed 148 seconds later by "feat: extract isotope protocol as standalone module".',
+                'README documents the 42i capability lattice and the smoke-alarm /isotope/register and /isotope/list endpoints the session built.',
+                'Final ocd-smoke-alarm release from the session is v0.2.0 at 2026-04-03T11:03:59Z; the extraction begins 31 hours later.',
+            ],
+        },
+        {
+            name: 'lab-safety',
+            path: '/Users/james/src/prototypes/lab-safety',
+            bornAt: '2026-04-04T13:07:40-06:00',
+            firstCommitAt: '2026-04-04T13:09:01-06:00',
+            firstCommit: 'first commit',
+            lineageVerified: true,
+            relation:
+                'The next member of the lab cluster, started twenty minutes after isotope. Its README ' +
+                'names isotope as the shared trust protocol and diagrams lezz.go, ocd-smoke-alarm, ' +
+                'adhd, tuner and isotope as one ecosystem — the project set this session assembled.',
+            evidence: [
+                'Directory birth time 2026-04-04T13:07:40-06:00; first commit 2026-04-04T13:09:01-06:00.',
+                'README: "a shared trust protocol — the isotope protocol — to verify capability and certify behaviour before acting on it", with the cluster diagram.',
+            ],
+        },
+        {
+            name: 'iso',
+            path: '/Users/james/src/prototypes/iso',
+            bornAt: '2026-06-09T14:14:50-06:00',
+            firstCommitAt: null,
+            firstCommit: null,
+            lineageVerified: false,
+            relation:
+                'Born two months later; the directory has no git history and no README, so only the birth time is evidence. Not claimed as a session descendant.',
+            evidence: ['Filesystem birth time 2026-06-09T14:14:50-06:00; no .git.'],
+        },
+        {
+            name: 'hud',
+            path: '/Users/james/src/prototypes/hud',
+            bornAt: '2026-06-17T21:44:12-06:00',
+            firstCommitAt: null,
+            firstCommit: null,
+            lineageVerified: false,
+            relation:
+                'A pane-grid dashboard with a WebSocket API; born 2026-06-17. No committed history ties it to the session, so it is not claimed as a descendant.',
+            evidence: ['Filesystem birth time 2026-06-17T21:44:12-06:00; no .git.'],
+        },
+        {
+            name: 'scanner',
+            path: '/Users/james/src/prototypes/scanner',
+            bornAt: '2026-07-29T18:41:40-06:00',
+            firstCommitAt: null,
+            firstCommit: null,
+            lineageVerified: false,
+            relation:
+                'A Python discovery tool; born 2026-07-29. Recorded for completeness, not as a descendant.',
+            evidence: ['Filesystem birth time 2026-07-29T18:41:40-06:00; no .git.'],
+        },
+        {
+            name: 'drmoon',
+            path: '/Users/james/src/prototypes/drmoon',
+            bornAt: '2026-09-02T12:06:44-06:00',
+            firstCommitAt: null,
+            firstCommit: null,
+            lineageVerified: false,
+            relation:
+                'A Go honeytail/OTel tool; born 2026-09-02. Recorded for completeness, not as a descendant.',
+            evidence: ['Filesystem birth time 2026-09-02T12:06:44-06:00; no .git.'],
+        },
+    ],
 };
 
 export const claudeCode42iSessionUniverse: Universe = {
