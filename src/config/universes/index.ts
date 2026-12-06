@@ -32,7 +32,7 @@ import {
   electricTelegraphUniverse,
   september11AttacksUniverse,
   penicillinDiscoveryUniverse, tulsaMassacreMediaCoverageUniverse, tulsaRaceMassacre1921Universe, transistorInventionUniverse, worldWideWebUniverse
-, theBeatlesHistoricalUniverse, gamestopUniverses, costcoUniverses, pagerankHistoryUniverses, post911SkyscraperShiftUniverse, enronCollapseUniverse} from './historical';
+, theBeatlesHistoricalUniverse, gamestopUniverses, costcoUniverses, pagerankHistoryUniverses, post911SkyscraperShiftUniverse, enronCollapseUniverse, alpogeRiemannProofUniverses} from './historical';
 import {allCybersecurityUniverses} from './cybersecurity';
 import {chuckBerryUniverse} from './chuckBerryUniverse';
 import {calvinKleinHistory} from './calvinKleinHistory';
@@ -130,6 +130,9 @@ export const allUniverses = [
   ...wikidataTypologyUniverses,
   ...referenceUniverses,
   ...gamestopUniverses,
+  // The Alpöge–Claude proof of the Riemann hypothesis (2026): the announcement,
+  // verification and credit dispute, on its own zero-reference clock.
+  ...alpogeRiemannProofUniverses,
   ...texasTtsuMailersUniverses,
   ...texasMailerUniverses,
   idiocracyUniverse,
@@ -190,6 +193,7 @@ export {
   pixarFilmUniverses,
   versionControlUniverses,
   gamestopUniverses,
+  alpogeRiemannProofUniverses,
   texasTtsuMailersUniverses,
   texasMailerUniverses,
   costcoUniverses,
