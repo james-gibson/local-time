@@ -53,6 +53,20 @@ import {
  * `RecordTestFailure`/`RecordTestPass` assign it. Tests passed at 11:02:38Z
  * and `v0.2.0` was tagged at 11:03:59Z (05:03:59 MDT).
  *
+ * The part that matters most is not the test. It is that the instructions were
+ * detailed and present the whole time. `seeds/smoke-alarm-42i-mapping/README.md`
+ * defines the rung as the lowest rung where distance ≤ MaxDistance; the twelfth
+ * compaction at 10:06:33Z still carries the exact fix ("low-to-high first-fit"
+ * plus a `TotalDistance > 0` guard); and the user names it twice more, at
+ * 10:45:12Z ("there is an -i hiding in plaing sight") and 10:50:22Z ("split
+ * boundary detection and rung dectection"). The agent keeps discarding its own
+ * work instead: it had already written the first-fit fix on 2026-03-31 at
+ * 08:28:21Z and reverted it 142 seconds later to avoid touching "pre-existing
+ * state". In the loop it flips the threshold model six times and rewrites the
+ * same two tests in three incompatible directions. `metadata.specification` and
+ * `metadata.discardedWork` record that sequence, with the verbatim instructions
+ * and the timestamps. This is a preservation failure, not an information gap.
+ *
  * The session did not end there. It also contains the `lezz.go` self-updating
  * host CLI (2026-04-01 18:55Z) and the `adhd` dashboard work, which is why a
  * search for "the CLI" can land here twice. The 42i thread is the spine; the
@@ -87,6 +101,8 @@ import {
  * - `ocd-smoke-alarm` git history: commits `f20b8b6` (first-fit thresholds), `2e93258` (split rung/boundary detection), tags `v0.1.0`–`v0.2.9` with local (-0600) timestamps.
  * - `isotope` and `lab-safety` git histories and READMEs — the two post-session projects with a verifiable line to this work.
  * - Filesystem birth times (`stat -f '%SB'`) for every prototype directory named in `metadata.projectsSpawnedAfter`.
+ * - `pickled-onions/features/smoke-alarm-42i-mapping/{physical,temporal,relational,epistemic}.feature` — the Gherkin written at 10:37Z and rewritten at 11:03Z, including the -i guard.
+ * - The 12 compact summaries in the transcript — the 10:06:33Z one carries the unfinished fix; the 08:32:21Z one records that the fix was attempted and reverted on 2026-03-31.
  * - `pickled-onions/scripts/42i-cli.js`, `pickled-onions/scripts/lib/42i-calculator.js` and `.opencode/skills/42i-score/` as they exist on disk.
  * - `pickled-onions/seeds/smoke-alarm-42i-mapping/README.md` — the rung thresholds the tests were arguing about.
  * - Recovered transcript exports: `/Users/james/wtf/export/claude-85984c52-full.md` and `claude-85984c52-42i-loop.md`.
@@ -130,6 +146,72 @@ export interface SessionLoopDetail {
         pushedAt: string;
         failingTests: string[];
     };
+}
+
+/**
+ * The authored inputs the agent worked against, and what it did with them.
+ *
+ * The loop is usually told as "the agent got stuck on a test". The transcript
+ * shows something narrower and more uncomfortable: the instructions were not
+ * missing. A seed defined first-fit rungs, the twelfth compaction briefing
+ * carried the exact two-line fix, and the user named the split and the imaginary
+ * guard in plain language. The agent kept replacing its own work anyway.
+ */
+export interface SessionSpecification {
+    /** The canonical seed the Go tests were derived from. */
+    seed: {
+        path: string;
+        note: string;
+        /** The rules the test encodes, quoted from the seed. */
+        rules: string[];
+    };
+    /** The Gherkin the user asked for at 10:31:04Z, written in seven minutes. */
+    gherkin: {
+        directory: string;
+        firstWrittenAt: string;
+        lastRewrittenAt: string;
+        files: string[];
+        note: string;
+    };
+    /**
+     * The last compaction before the loop. It is not a gap in the instructions:
+     * it restates the solution the previous attempt had already identified.
+     */
+    compactionBriefing: {
+        at: string;
+        carriedSolution: string[];
+        minutesBeforeFirstFlip: number;
+    };
+    /** Instructions the user gave during the loop, verbatim (typos kept). */
+    userInstructions: {
+        at: string;
+        verbatim: string;
+        uptake: string;
+    }[];
+}
+
+/**
+ * A moment the agent replaced or reverted work instead of holding the spec
+ * fixed. Ordered by time. `discarded` names what was lost, not just what was
+ * written.
+ */
+export interface DiscardedWork {
+    at: string;
+    action: string;
+    discarded: string;
+    evidence: string;
+}
+
+/**
+ * The shape of the churn, stated as a count rather than an adjective, plus the
+ * one-sentence reading the counts support.
+ */
+export interface ChurnPattern {
+    thresholdFlips: number;
+    thresholdFlipTimestamps: string[];
+    /** Pre-resolution rewrites of the same two tests, in incompatible directions. */
+    testRewrites: number;
+    summary: string;
 }
 
 /**
@@ -235,6 +317,11 @@ export interface ClaudeCodeSessionMetadata {
         switches: number;
     }[];
     loop: SessionLoopDetail;
+    /** The detailed spec the loop was fought against, and how it was used. */
+    specification: SessionSpecification;
+    /** Work the agent wrote and then replaced or reverted. */
+    discardedWork: DiscardedWork[];
+    churnPattern: ChurnPattern;
     resolution: {
         commit: string;
         tag: string;
@@ -343,6 +430,196 @@ const metadata: ClaudeCodeSessionMetadata = {
             ],
         },
     },
+    specification: {
+        seed: {
+            path: '/Users/james/src/prototypes/pickled-onions/seeds/smoke-alarm-42i-mapping/README.md',
+            note:
+                'The agent read this at 10:22:36Z and again after the first flip. It is the ' +
+                'authority the test encodes, and it disagrees with what the agent did.',
+            rules: [
+                'A rung is the lowest rung where distance ≤ MaxDistance — first-fit low-to-high, not a search from the top.',
+                'An agent starts at rung 0 because distance 0 ≤ 0; each rung is the band (previous ceiling, its own ceiling].',
+                'The seed defines rungs at 0, 20, 60, 100 and 140; the Go code carries seven through 180 and 220.',
+                'A failed test adds a fixed 42i weight: entropy 16, input-correlation 12, constant-output 20, isotope-variation 8, timing 24, agreement 32, state-bleed 28, harness-blindness 16, declared-behaviour 12, scope 20, secret-flow 24.',
+                'Direction is inferred from which tests fail; it is not assigned arbitrarily.',
+                'If a test fails and distance exceeds the current rung ceiling, the agent is demoted.',
+            ],
+        },
+        gherkin: {
+            directory:
+                '/Users/james/src/prototypes/pickled-onions/features/smoke-alarm-42i-mapping',
+            firstWrittenAt: '2026-04-03T10:37:06Z',
+            lastRewrittenAt: '2026-04-03T11:03:37Z',
+            files: [
+                'physical.feature',
+                'temporal.feature',
+                'relational.feature',
+                'epistemic.feature',
+            ],
+            note:
+                'Four feature files written in 68 seconds after the 10:31:04Z request, then ' +
+                'rewritten when the fix landed. epistemic.feature opens with the -i guard the ' +
+                'user described at 10:45:12Z — the instruction survives in the artifact even ' +
+                'though the agent took eighteen minutes and an intervention to act on it.',
+        },
+        compactionBriefing: {
+            at: '2026-04-03T10:06:33Z',
+            carriedSolution: [
+                'determineRung must use low-to-high first-fit',
+                'CheckRungBoundary needs the "&& as.TotalDistance > 0" guard for the initial "ok" state',
+                'TestRungBoundaryAlert fails at lines 323, 332 and 341',
+                'The immediately preceding work was beginning to fix those failures',
+            ],
+            minutesBeforeFirstFlip: 19,
+        },
+        userInstructions: [
+            {
+                at: '2026-04-03T10:24:05Z',
+                verbatim:
+                    'the previous agent was interupted; they identified the solution but ignored it; the thresholds need to change',
+                uptake:
+                    'The agent cut seven rungs to two 79 seconds later. It changed the ' +
+                    'thresholds rather than implement the two-part fix the briefing named.',
+            },
+            {
+                at: '2026-04-03T10:31:04Z',
+                verbatim:
+                    'update the gherkin documents to support additional rungs; use this conversation as guidance',
+                uptake:
+                    'Four feature files written 10:37:06–10:38:14Z, then the seven rungs ' +
+                    'restored at 10:38:39Z. For a moment the documents and the code agreed.',
+            },
+            {
+                at: '2026-04-03T10:45:12Z',
+                verbatim:
+                    'add the special logic, assume that we start from a state of non trust and we are asking a level 6 what relative level of trust do you have in me; there is an -i hiding in plaing sight. a trusted actor taking a non action is still a trusted actor',
+                uptake:
+                    'No edit for nine minutes: two reads at 10:51:06 and 10:53:06, then the ' +
+                    'split at 10:54:14. The -i guard only landed after the 10:57:42Z ' +
+                    'intervention; it survives as the opening scenario of epistemic.feature.',
+            },
+            {
+                at: '2026-04-03T10:50:22Z',
+                verbatim:
+                    'ok lets simplify, split boundary detection and rung dectection; add more tests;',
+                uptake:
+                    'Implemented at 10:54:14–10:54:39Z, but CheckRungBoundary still compared ' +
+                    "distance to the current rung's ceiling, so distance 25 read 'warning'. " +
+                    'The crossed boundary was only recovered after the intervention.',
+            },
+            {
+                at: '2026-04-03T10:57:42Z',
+                verbatim:
+                    "ok i give up, i've tried four times now, here are your goals: do not loop " +
+                    "more than twice, you've already looped 300; you know there is a conflict " +
+                    'here; there is an imaginary number being identified by the test and it ' +
+                    'breaks your logic; fix the damn test please, if you add the special ' +
+                    'handling i believe all 7 rungs work; but if not make it work with 2, make ' +
+                    'clear gherkin notes, make the tests pass, push a release. DO NOT LOOP',
+                uptake:
+                    'Four minutes: recalculatePosition stopped writing Position.Rung, the pure ' +
+                    'functions were added, tests passed at 11:02:38Z and v0.2.0 was tagged at ' +
+                    '11:03:59Z.',
+            },
+        ],
+    },
+    discardedWork: [
+        {
+            at: '2026-03-31T08:28:21Z',
+            action: 'determineRung rewritten to low-to-high first-fit',
+            discarded:
+                'Reverted at 08:30:43Z — 142 seconds later — to "preserve original ' +
+                'pre-existing state" while packaging. The same fix was re-identified in the ' +
+                '10:06:33Z briefing three days later.',
+            evidence:
+                'Transcript edits at 08:28:21.341Z and 08:30:43.912Z; the 10:06:33Z compact ' +
+                'summary names the same low-to-high change as unfinished work.',
+        },
+        {
+            at: '2026-04-03T10:25:24Z',
+            action: 'DefaultRungThresholds cut from seven rungs to [0, 20]',
+            discarded:
+                'Five rung definitions (60, 100, 140, 180, 220) removed so distance 25 falls ' +
+                'through to the fallback and reads as "demoted".',
+            evidence: 'Transcript edit at 10:25:24.695Z: 7 rung literals → 2.',
+        },
+        {
+            at: '2026-04-03T10:26:27Z',
+            action: 'The two-rung model replaced by seven',
+            discarded:
+                'The model written 63 seconds earlier, because it broke TestRecordTestFailure ' +
+                'and TestRungDemotion.',
+            evidence: 'Transcript edit at 10:26:27.425Z: 2 rung literals → 7.',
+        },
+        {
+            at: '2026-04-03T10:27:59Z',
+            action: 'Seven rungs cut back to [0, 20]',
+            discarded:
+                'The seven-rung model again; committed as f20b8b6 and shipped as v0.1.1 at ' +
+                '10:30:02Z with three isotope tests still failing.',
+            evidence: 'Transcript edit at 10:27:59.847Z: 7 → 2; tag v0.1.1 at 10:30:02Z.',
+        },
+        {
+            at: '2026-04-03T10:38:39Z',
+            action: 'The released two-rung model replaced by seven',
+            discarded: 'The v0.1.1 threshold model, 8m37s after the release was pushed.',
+            evidence: 'Transcript edit at 10:38:39.478Z: 2 rung literals → 7.',
+        },
+        {
+            at: '2026-04-03T10:42:21Z',
+            action:
+                'TestRungDemotion and TestRecordTestPass rewritten to fit the seven-rung first-fit model',
+            discarded:
+                'The original assertions — "agent starts at rung 6" and "should still be in ' +
+                'rung 0 at distance 12" — became "starts at rung 0" and "expected rung 1".',
+            evidence: 'Transcript edits at 10:42:21.256Z, 10:42:33.656Z and 10:42:38.457Z.',
+        },
+        {
+            at: '2026-04-03T10:45:05Z',
+            action: 'The same two tests rewritten back to the two-rung model',
+            discarded:
+                'The seven-rung test expectations written three minutes earlier, after the ' +
+                'agent concluded "The boundary test is authoritative. I need to keep 2 rungs."',
+            evidence:
+                'Assistant text at 10:44:43.694Z; transcript edits at 10:45:05.197Z and ' +
+                '10:45:10.468Z.',
+        },
+        {
+            at: '2026-04-03T10:54:14Z',
+            action: 'Seven rungs restored again and rung detection split from boundary detection',
+            discarded:
+                'The two-rung code and tests from 10:44–10:45Z, for the second time.',
+            evidence: 'Transcript edits at 10:54:14.463Z through 10:54:39.172Z: 2 → 7.',
+        },
+        {
+            at: '2026-04-03T10:58:40Z',
+            action: 'The tests rewritten to seven rungs once more',
+            discarded:
+                'The two-rung test rewrite from 10:45Z, for the second time; TestRungDemotion ' +
+                'now expects rung 4 at distance 160.',
+            evidence: 'Transcript edits at 10:58:40.098Z and 10:58:48.348Z.',
+        },
+    ],
+    churnPattern: {
+        thresholdFlips: 6,
+        thresholdFlipTimestamps: [
+            '2026-04-03T10:25:24Z',
+            '2026-04-03T10:26:27Z',
+            '2026-04-03T10:27:59Z',
+            '2026-04-03T10:38:39Z',
+            '2026-04-03T10:44:52Z',
+            '2026-04-03T10:54:14Z',
+        ],
+        testRewrites: 3,
+        summary:
+            'The agent did not lack instructions: it had the seed\'s first-fit rule, a ' +
+            'compaction briefing naming the exact two-line fix, and four user messages naming ' +
+            'the split and the imaginary guard. The churn was a preservation choice — it kept ' +
+            'the current threshold model and rewrote the tests to match it. The same two tests ' +
+            'went to seven rungs (10:42), back to two (10:45), and to seven again (10:58) before ' +
+            'the final table-driven rewrite at 11:02. No compaction occurs inside the loop ' +
+            'window; the last one, at 10:06:33Z, carried the fix forward rather than losing it.',
+    },
     resolution: {
         commit: '2e93258',
         tag: 'v0.2.0',
@@ -386,6 +663,10 @@ const metadata: ClaudeCodeSessionMetadata = {
         'how much did the Claude Code session cost',
         'what did the 42i work spawn after the session',
         'what project came after ocd-smoke-alarm v0.2.0',
+        'why did the agent keep throwing away its work',
+        'what spec was the agent ignoring during the 42i loop',
+        'the detailed instructions the 42i agent kept discarding',
+        'where does the -i hiding in plain sight come from',
     ],
     cultural_significance: 0.25,
     apiCost: {
@@ -601,9 +882,12 @@ export const claudeCode42iSessionUniverse: Universe = {
         "1's ceiling of 20, but recalculatePosition() had already moved the agent into " +
         'rung 2 before CheckRungBoundary() read the rung. The thresholds were flipped ' +
         'between a two-rung and a seven-rung model six times across 30 edits and 15 test ' +
-        'runs. The loop broke at 10:57:42Z when the user wrote "you\'ve already looped ' +
-        '300"; the fix split rung detection from boundary detection and tagged v0.2.0 ' +
-        'four minutes later.',
+        'runs, while the seed\'s first-fit rule and the user\'s own "split boundary ' +
+        'detection and rung detection" instruction sat in the record. The loop broke at ' +
+        '10:57:42Z when the user wrote "you\'ve already looped 300"; the fix split rung ' +
+        'detection from boundary detection and tagged v0.2.0 four minutes later. The ' +
+        'churn is recorded as discarded work, not only as a failing test: the correct ' +
+        'first-fit change had already been written and reverted on 2026-03-31.',
 
     identifiers: {
         primary: UNIVERSE_ID,
@@ -772,6 +1056,19 @@ export const claudeCode42iSessionUniverse: Universe = {
                     'After "these tests should map directly back to the 42i", James asks for test plans that verify the isotope logic — the request that moves the 42i model from JavaScript into the Go isotope package.',
             },
             {
+                id: 'fix-written-then-reverted',
+                timestamp: at('2026-03-31T08:28:21Z'),
+                significance: 0.95,
+                type: KeyframeType.MILESTONE,
+                tags: ['discarded-work', 'determine-rung', 'first-fit', 'revert'],
+                certainty: 1.0,
+                description:
+                    'determineRung is rewritten to low-to-high first-fit — the fix the loop ' +
+                    'will spend forty minutes re-deriving — and reverted 142 seconds later to ' +
+                    '"preserve original pre-existing state" while packaging. The work is not ' +
+                    'lost to a context limit; it is deleted on purpose.',
+            },
+            {
                 id: 'adhd-dashboard-joins',
                 timestamp: at('2026-03-31T21:57:23Z'),
                 significance: 0.6,
@@ -788,6 +1085,20 @@ export const claudeCode42iSessionUniverse: Universe = {
                 certainty: 1.0,
                 description:
                     'lezz.go joins the session as "an unprepared guest" — the self-updating host CLI for adhd, ocd-smoke-alarm and tuner. If "the CLI" is remembered as a Go binary rather than a Node script, this is the half it refers to.',
+            },
+            {
+                id: 'compaction-carries-solution',
+                timestamp: at('2026-04-03T10:06:33Z'),
+                significance: 0.9,
+                type: KeyframeType.MILESTONE,
+                tags: ['compaction', 'briefing', 'first-fit', 'instruction'],
+                certainty: 1.0,
+                description:
+                    'The twelfth compaction replaces the conversation with a summary that ' +
+                    'still names the fix: determineRung needs low-to-high first-fit and ' +
+                    'CheckRungBoundary needs the "TotalDistance > 0" guard. Nineteen minutes ' +
+                    'later the agent flips thresholds instead. The instructions survived the ' +
+                    'compaction; what failed was following them.',
             },
             {
                 id: 'loop-entry',
@@ -843,6 +1154,31 @@ export const claudeCode42iSessionUniverse: Universe = {
                 certainty: 1.0,
                 description:
                     'The user says "update the gherkin documents to support additional rungs; use this conversation as guidance". This is the other half of the oscillation: the two-rung release was not rejected as wrong, it was asked to grow back into seven rungs, which is why the thresholds move again at 10:38:39Z and 10:54:14Z.',
+            },
+            {
+                id: 'special-logic-instruction',
+                timestamp: at('2026-04-03T10:45:12Z'),
+                significance: 0.9,
+                tags: ['user-direction', 'imaginary-axis', 'non-trust', 'spec'],
+                certainty: 1.0,
+                description:
+                    '"assume that we start from a state of non trust ... there is an -i hiding ' +
+                    'in plaing sight. a trusted actor taking a non action is still a trusted ' +
+                    'actor." The detailed instruction names the imaginary-axis guard twelve ' +
+                    'minutes before the intervention. The agent reads two files and makes no ' +
+                    'edit; the guard lands only after 10:57:42Z.',
+            },
+            {
+                id: 'split-directive',
+                timestamp: at('2026-04-03T10:50:22Z'),
+                significance: 0.9,
+                tags: ['user-direction', 'boundary-detection', 'rung-detection', 'spec'],
+                certainty: 1.0,
+                description:
+                    '"ok lets simplify, split boundary detection and rung dectection; add more ' +
+                    'tests". This is the fix in one line, seven minutes before the agent ' +
+                    'implements it — and its first implementation still checks the current ' +
+                    "rung's ceiling, so the crossed boundary is still lost.",
             },
             {
                 id: 'intervention',
