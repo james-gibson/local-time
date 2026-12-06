@@ -299,4 +299,53 @@ describe('Claude Code session 85984c52 (personal:claude_code_42i_session:2026)',
             expect(project.relation).toMatch(/not (claimed|a descendant)|not as a descendant/i);
         }
     });
+
+    test('the external report is captured, and its instrument is applied locally', () => {
+        const reports = metadata.externalReports;
+        expect(reports).toHaveLength(1);
+
+        const report = reports[0];
+        expect(report.id).toBe('anthropics/claude-code#42796');
+        expect(report.url).toBe('https://github.com/anthropics/claude-code/issues/42796');
+        expect(report.author).toBe('stellaraccident');
+        expect(report.openedAt < report.closedAt).toBe(true);
+        expect(report.stateReason).toBe('completed');
+        expect(report.claims.length).toBeGreaterThanOrEqual(8);
+        expect(report.thesis).toMatch(/thinking/i);
+        expect(report.maintainerResponse.points.join(' ')).toMatch(
+            /redact-thinking-2026-02-12 hides thinking from the UI only/,
+        );
+
+        // Corroboration after the fact, not a cause the session proves.
+        expect(report.relationToSession).toMatch(/thirteen hours/);
+        expect(report.relationToSession).toMatch(/never mentions/);
+        expect(report.relationToSession).toMatch(/not a source/);
+
+        // The report's metrics, recomputed on this transcript, reconcile.
+        const check = report.localCheck;
+        expect(check.read + check.edit + check.write).toBeLessThan(check.toolCalls);
+        expect(check.edit + check.write).toBe(check.mutatingEdits);
+        expect(check.readEditRatio).toBeCloseTo(check.read / check.edit, 2);
+        expect(check.writeShareOfMutations).toBeCloseTo(
+            (check.write / check.mutatingEdits) * 100,
+            1,
+        );
+        expect(check.editsWithoutPriorReadShare).toBeCloseTo(
+            (check.editsWithoutPriorRead / check.mutatingEdits) * 100,
+            1,
+        );
+
+        // The loop window is the same session at a stricter scope.
+        expect(check.loopWindow.toolCalls).toBeLessThan(check.toolCalls);
+        expect(check.loopWindow.readEditRatio).toBeCloseTo(
+            check.loopWindow.read / check.loopWindow.edit,
+            2,
+        );
+
+        // The correlation replicates; the caveats keep n=1 from becoming a trend.
+        expect(check.thinkingSignatureCorrelation).toBeGreaterThan(0.97);
+        const caveats = report.caveats.join(' ');
+        expect(caveats).toMatch(/cannot validate or refute a population claim/);
+        expect(caveats).toMatch(/not comparable to the \$92\.36/);
+    });
 });
