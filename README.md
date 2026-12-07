@@ -347,4 +347,7 @@ const newUniverse = new UniverseBuilder()
 
 ---
 
-**Current Status**: Production-ready core system with comprehensive examples and documentation. Database integration in progress. Ready for community contributions and real-world usage.
+**Current Status**: The core types, builder, query, addressing, examples and documentation are
+complete. Database integration is in progress: the repository pattern and migration tools are
+planned. Performance and optimization work is planned and has not been implemented. This is not a
+production-readiness claim; pin to a commit for any use outside the documented examples and tests.
