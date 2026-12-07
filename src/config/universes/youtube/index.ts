@@ -22,6 +22,7 @@ import { plcProgramming10LessonsUniverse } from './plc-programming-10-lessons';
 import { anchorWatchSeriesUniverse } from './anchor-watch';
 import { anchorWatchHegseth20261026Universe } from './anchor-watch-2026-10-26';
 import { dougWilsonControlUniverse } from './doug-wilson-control';
+import { unholyGroundChristianNationalistPower50YearsUniverse } from './unholy-ground-christian-nationalist-power-50-years';
 import { whyEvangelicalsSideWithEstrangedParentsUniverse } from './why-evangelicals-side-with-estranged-parents';
 import { hegsethJustFkedHisLifeUniverse } from './hegseth-just-fked-his-life';
 import { trumpsWorstCrimeStephenMillerJimJordanUniverse } from './trumps-worst-crime-stephen-miller-jim-jordan';
@@ -78,6 +79,7 @@ export const youtubeUniverses: Universe[] = [
   anchorWatchHegseth20261026Universe,
   ...lizOyerShortsUniverses,
   dougWilsonControlUniverse,
+  unholyGroundChristianNationalistPower50YearsUniverse,
   whyEvangelicalsSideWithEstrangedParentsUniverse,
   hegsethJustFkedHisLifeUniverse,
   trumpsWorstCrimeStephenMillerJimJordanUniverse,
