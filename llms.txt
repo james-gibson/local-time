@@ -1,0 +1,35 @@
+# local-time
+
+> A TypeScript system for tracking time across fictional and real works — universes, epochs,
+> keyframes, cross-universe references, and stable declarative identifiers.
+
+Canonical: https://james-gibson.github.io/local-time/
+Documentation: https://james-gibson.github.io/local-time/docs/site/
+Full documentation index: https://james-gibson.github.io/local-time/docs/site/llms.txt
+Source: https://github.com/james-gibson/local-time
+README: https://github.com/james-gibson/local-time#readme
+
+## Start here
+
+- [The README](https://github.com/james-gibson/local-time#readme): the front door, the phase status,
+  the install/quick-start examples, and the limits.
+- [The documentation site](https://james-gibson.github.io/local-time/docs/site/): guides, reference,
+  lore, and the universe pages.
+- [The full docs index](https://james-gibson.github.io/local-time/docs/site/llms.txt): every
+  documentation page, with descriptions.
+- [Open issues](https://github.com/james-gibson/local-time/issues): the live work.
+
+## What this is
+
+- A typed model of time across fictional and real works.
+- Declarative IDs: a refactor or bug should not erase the intention recorded in an id.
+- A Prisma-backed database path under development; the repository pattern and migration tools are
+  planned.
+- A test suite and examples, not a production-readiness claim.
+
+## What this is not
+
+- Not a proof of any historical, scientific, or fictional claim outside the recorded sources.
+- No accounts, analytics, or public write surface.
+- No claim that every designed construct is populated; the design-rationale index records the
+  dormant constructs and their issues.

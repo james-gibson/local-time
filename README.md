@@ -38,6 +38,7 @@ This README is the front door. The deeper material:
 **Elsewhere**
 
 - **[Documentation site](https://james-gibson.github.io/local-time/docs/site/)** — Hugo/Doks, generated from the lore universes and published here from `docs/site/`. That directory is a committed build artefact, not hand-written: the source is the sibling `personal/docs` project, and `npm run check:docs` validates the artefact in CI.
+- **[Agent index](https://james-gibson.github.io/local-time/llms.txt)** — the root list of entry points and what this repository is not; the full documentation index is at `/docs/site/llms.txt`.
 - **[Open issues](https://github.com/james-gibson/local-time/issues)** — the live work.
 
 ## Features
