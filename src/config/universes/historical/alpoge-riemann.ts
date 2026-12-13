@@ -32,6 +32,8 @@ const at = (iso: string): bigint => BigInt(new Date(iso).getTime()) * 1_000_000n
 
 /** 2026-11-20 — Armstrong posts the link; the proof is public. */
 const ZERO_TIME = '2026-11-20T00:00:00Z';
+/** Exported for the lineage family: the zero instant is owned here, imported not restated (#202). */
+export const ALPOGE_ZERO_TIME = ZERO_TIME;
 const ZERO_EVENT =
   "Alpöge's formal proof of the Riemann hypothesis is released to the public: " +
   'Scott Armstrong posts the link to the Lean formalization on 20 November 2026.';
