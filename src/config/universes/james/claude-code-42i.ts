@@ -398,7 +398,7 @@ export interface FormalContinuation {
         name: string;
         repo: string;
         site: string;
-        /** 38 versions as of 2026-12-13: 28 verified, 10 conditional, 0 retracted. */
+        /** 39 versions as of 2026-12-13: 29 verified, 10 conditional, 0 retracted. */
         versions: number;
         target: {
             id: string;
@@ -1101,7 +1101,7 @@ const metadata: ClaudeCodeSessionMetadata = {
             name: 'james-gibson/42i',
             repo: 'https://github.com/james-gibson/42i',
             site: 'https://james-gibson.github.io/42i/',
-            versions: 38,
+            versions: 39,
             target: {
                 id: 'riemann-invariance-42i',
                 status: 'unproved',
@@ -1200,7 +1200,7 @@ const metadata: ClaudeCodeSessionMetadata = {
                 'The formal half that carries the same notation into Lean landed eight ' +
                 'months later, built by the conversational sessions above rather than by ' +
                 'this one. The ledger (james-gibson/42i) records a version only when a ' +
-                'pinned Lean build produces a receipt: 38 versions as of 2026-12-13 (28 ' +
+                'pinned Lean build produces a receipt: 39 versions as of 2026-12-13 (29 ' +
                 'verified, 10 conditional, 0 retracted), the target ' +
                 'riemann-invariance-42i still unproved, and H_bridge named as the single ' +
                 'open lemma. The scaffold (james-gibson/lean-42i) states the theorems: an ' +
