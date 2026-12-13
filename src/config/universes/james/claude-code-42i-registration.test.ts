@@ -356,7 +356,7 @@ describe('Claude Code session 85984c52 (personal:claude_code_42i_session:2026)',
         // The ledger and the scaffold are named, not folded into a single repo.
         expect(continuation.ledger.name).toBe('james-gibson/42i');
         expect(continuation.ledger.site).toBe('https://james-gibson.github.io/42i/');
-        expect(continuation.ledger.versions).toBe(38);
+        expect(continuation.ledger.versions).toBe(39);
         expect(continuation.ledger.target.id).toBe('riemann-invariance-42i');
         expect(continuation.ledger.target.status).toBe('unproved');
         expect(continuation.ledger.target.openLemma).toBe('H_bridge');
