@@ -84,6 +84,11 @@ import {
  * follows twenty minutes later and documents the lab cluster that this session
  * assembled. Later directories are dated but not claimed as descendants.
  *
+ * The formal continuation is recorded separately: the 42i ledger
+ * (`james-gibson/42i`) and the Lean scaffold (`james-gibson/lean-42i`) are the
+ * same notation carried into a proof effort eight months later, with the
+ * conversational logs that introduced them under `metadata.formalContinuation`.
+ *
  * The failure also has an outside description. Anthropic's issue tracker holds
  * `anthropics/claude-code#42796` ("Claude Code is unusable for complex
  * engineering tasks with the Feb updates", stellaraccident, opened
@@ -375,6 +380,61 @@ export interface SpawnedProject {
     evidence: string[];
 }
 
+/**
+ * The formal work the 42i thread became, eight months after this session closed.
+ *
+ * This session produced 42i as *working notation* — the zero-dependency
+ * calculator, the CLI, the rung tests. The *formal* half landed later, in two
+ * public repositories, built by the conversational sessions recorded under
+ * `attribution.sessions` rather than by this one. The lineage is the point:
+ * the loop session is not the proof, but it is where "42i" first became a score
+ * and a rung, and the formal work is that same notation carried into Lean.
+ */
+export interface FormalContinuation {
+    /** One-line lineage from this session to the formal work. */
+    lineage: string;
+    /** The public ledger of verified versions. */
+    ledger: {
+        name: string;
+        repo: string;
+        site: string;
+        /** 38 versions as of 2026-12-13: 28 verified, 10 conditional, 0 retracted. */
+        versions: number;
+        target: {
+            id: string;
+            /** Derived by the ledger's guard, never authored. */
+            status: string;
+            openLemma: string;
+        };
+    };
+    /** The Lean 4 scaffold that produces the receipts the ledger records. */
+    lean: {
+        name: string;
+        repo: string;
+        /** The abstract interface — `sorry` 0, no non-standard axioms. */
+        interfaceModule: string;
+        /** The analytic target — the one remaining `sorry`. */
+        analyticModule: string;
+        openSorry: string;
+    };
+    /** Attribution: which conversational log introduced each piece. */
+    attribution: {
+        /** Structured: session id → what it introduced. */
+        sessions: FormalContinuationSession[];
+        /** Prose origin story. */
+        prose: string;
+    };
+}
+
+/** A conversational log (opencode session) that introduced part of the formal work. */
+export interface FormalContinuationSession {
+    sessionId: string;
+    title: string;
+    /** Session creation date, UTC. */
+    at: string;
+    introduced: string;
+}
+
 export interface ClaudeCodeSessionMetadata {
     sessionId: string;
     harness: string;
@@ -429,6 +489,8 @@ export interface ClaudeCodeSessionMetadata {
     projectsSpawnedAfter: SpawnedProject[];
     /** Public reports that bear on the session, with the local check. */
     externalReports: ExternalReport[];
+    /** The formal work the 42i thread became, with its conversational-log attribution. */
+    formalContinuation: FormalContinuation;
 }
 
 /** UTC ISO-8601 to the nanosecond bigint every timestamp in this corpus uses. */
@@ -1030,6 +1092,127 @@ const metadata: ClaudeCodeSessionMetadata = {
             ],
         },
     ],
+    formalContinuation: {
+        lineage:
+            'The 42i CLI and rung tests this session built are the notation; the ledger ' +
+            'and the Lean scaffold are that same notation carried into a proof effort ' +
+            'eight months later. This session is the origin, not the proof.',
+        ledger: {
+            name: 'james-gibson/42i',
+            repo: 'https://github.com/james-gibson/42i',
+            site: 'https://james-gibson.github.io/42i/',
+            versions: 38,
+            target: {
+                id: 'riemann-invariance-42i',
+                status: 'unproved',
+                openLemma: 'H_bridge',
+            },
+        },
+        lean: {
+            name: 'james-gibson/lean-42i',
+            repo: 'https://github.com/james-gibson/lean-42i',
+            interfaceModule: 'FortyTwoI/Basic.lean',
+            analyticModule: 'FortyTwoI/Analytic.lean',
+            openSorry: 'h_bridge',
+        },
+        attribution: {
+            sessions: [
+                {
+                    sessionId: 'ses_db80a2710ffeFuxE0gnINTlIkR',
+                    title: 'Deploy le.gume seed isotope 42i pages focused on prompt.md',
+                    at: '2026-12-05',
+                    introduced:
+                        'The ledger and its pages deploy — "a dedicated pages deploy owned ' +
+                        'by /Users/dev/projects/42i … specifically to track verified ' +
+                        'versions" — the decision that "the lean will land in another ' +
+                        'repo", and the first naming of the target vocabulary: wobble, ' +
+                        'H_pos, "RH wants no wobble or perfect wobble".',
+                },
+                {
+                    sessionId: 'ses_db7232386ffe2B5ZsdzdcdMOdu',
+                    title: 'Checking statement.txt changes after rebase',
+                    at: '2026-12-06',
+                    introduced:
+                        'The abstract-interface statement (statement.txt) in lean-42i, ' +
+                        'reviewed after a rebase, and the decision to recreate the ' +
+                        'upstream receipt.',
+                },
+                {
+                    sessionId: 'ses_db6f1d76cffeOsWofmkrS4FwIO',
+                    title: "Alpöge's Proof of the Riemann Hypothesis: Local-Time Documentation",
+                    at: '2026-12-06',
+                    introduced:
+                        'The external proof the ledger cites as its reference — the ' +
+                        'Alpöge–Claude Lean 4 release — captured as its own local-time ' +
+                        'universe ("please capture and publish in local-time a universe ' +
+                        'documenting Alpöge\'s proof").',
+                },
+                {
+                    sessionId: 'ses_db1aff05bffehUZ5HaEZRAgCpf',
+                    title: 'Pickled-onions seeds 0, -0, 42i',
+                    at: '2026-12-07',
+                    introduced:
+                        'The lineage: the pickled-onions origin seeds ("0, -0, 42i") are ' +
+                        '"the origination documents for the isotope work in lab-safety", ' +
+                        'and "the theory at test in lean-42i is the one put forward by ' +
+                        'the pickles".',
+                },
+                {
+                    sessionId: 'ses_db1198f5effeobbcJAVgDXUo6U',
+                    title: 'Run 42i prep on 42i conversation',
+                    at: '2026-12-07',
+                    introduced:
+                        'The main build, and the scope that kept it honest: "42i is the ' +
+                        'point, solving RH was a prototype. i want to publish whatever i ' +
+                        'can verify about 42i and not halt because it didnt solve RH".',
+                },
+                {
+                    sessionId: 'ses_dadb307c7ffesdRYIPye84GxN3',
+                    title: '42i lean-42i cost assessment RH discussion',
+                    at: '2026-12-07',
+                    introduced:
+                        'The cost assessment of building the 42i and lean-42i projects ' +
+                        'and deploys plus the RH discussion, read back out of the session ' +
+                        'store.',
+                },
+                {
+                    sessionId: 'ses_da2c4d126ffeNhfIRyHdweLSYS',
+                    title: 'Publishing conditional parabolic vertex theorem 0.9.0',
+                    at: '2026-12-09',
+                    introduced:
+                        'The notation ring — the 0.9.0-and-later versions that notate ' +
+                        'rather than prove (the zero-wobble counterexample, the fold ' +
+                        'comparison, the 42i lift, and the rest) up through the ' +
+                        'modified-grand-Riemann notation.',
+                },
+                {
+                    sessionId: 'ses_d9909946cffecYTEhz5oZcYypP',
+                    title: 'Preparing Lean snippets for 42i review',
+                    at: '2026-12-11',
+                    introduced:
+                        'The Lean snippets prepared for review against the ledger; the ' +
+                        'distributed compilation that ran the Lean builds on the remote ' +
+                        'nodes when the local disk filled.',
+                },
+            ],
+            prose:
+                'This session is the origin of 42i as a score and a rung, not as a proof. ' +
+                'The formal half that carries the same notation into Lean landed eight ' +
+                'months later, built by the conversational sessions above rather than by ' +
+                'this one. The ledger (james-gibson/42i) records a version only when a ' +
+                'pinned Lean build produces a receipt: 38 versions as of 2026-12-13 (28 ' +
+                'verified, 10 conditional, 0 retracted), the target ' +
+                'riemann-invariance-42i still unproved, and H_bridge named as the single ' +
+                'open lemma. The scaffold (james-gibson/lean-42i) states the theorems: an ' +
+                'abstract interface (FortyTwoI/Basic.lean) with no sorry, and an analytic ' +
+                'target (FortyTwoI/Analytic.lean) whose one open step is h_bridge — the ' +
+                'folded-charge agreement these rung tests were already arguing about. The ' +
+                'scope that kept the whole effort honest was fixed in the main build ' +
+                'session: "42i is the point, solving RH was a prototype". The loop this ' +
+                'session records is where 42i first became a score and a rung; the formal ' +
+                'work is that same notation carried into Lean.',
+        },
+    },
 };
 
 export const claudeCode42iSessionUniverse: Universe = {
