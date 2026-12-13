@@ -348,4 +348,36 @@ describe('Claude Code session 85984c52 (personal:claude_code_42i_session:2026)',
         expect(caveats).toMatch(/cannot validate or refute a population claim/);
         expect(caveats).toMatch(/not comparable to the \$92\.36/);
     });
+
+    test('the formal continuation is recorded, with the conversational-log attribution', () => {
+        const continuation = metadata.formalContinuation;
+        expect(continuation.lineage).toMatch(/origin, not the proof/);
+
+        // The ledger and the scaffold are named, not folded into a single repo.
+        expect(continuation.ledger.name).toBe('james-gibson/42i');
+        expect(continuation.ledger.site).toBe('https://james-gibson.github.io/42i/');
+        expect(continuation.ledger.versions).toBe(38);
+        expect(continuation.ledger.target.id).toBe('riemann-invariance-42i');
+        expect(continuation.ledger.target.status).toBe('unproved');
+        expect(continuation.ledger.target.openLemma).toBe('H_bridge');
+
+        expect(continuation.lean.name).toBe('james-gibson/lean-42i');
+        expect(continuation.lean.interfaceModule).toBe('FortyTwoI/Basic.lean');
+        expect(continuation.lean.analyticModule).toBe('FortyTwoI/Analytic.lean');
+        expect(continuation.lean.openSorry).toBe('h_bridge');
+
+        // Attribution is both structured and prose, and each session is dated.
+        const sessions = continuation.attribution.sessions;
+        expect(sessions.length).toBeGreaterThanOrEqual(6);
+        expect(sessions[0].sessionId).toBe('ses_db80a2710ffeFuxE0gnINTlIkR');
+        expect(sessions[0].introduced).toMatch(/dedicated pages deploy/);
+        expect(sessions.some((s) => s.sessionId === 'ses_db1aff05bffehUZ5HaEZRAgCpf')).toBe(true);
+        for (const session of sessions) {
+            expect(session.sessionId).toMatch(/^ses_/);
+            expect(session.at).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+            expect(session.introduced.length).toBeGreaterThan(20);
+        }
+        expect(continuation.attribution.prose).toMatch(/42i is the point, solving RH was a prototype/);
+        expect(continuation.attribution.prose).toMatch(/H_bridge/);
+    });
 });
