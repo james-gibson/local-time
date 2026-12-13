@@ -417,6 +417,17 @@ export interface FormalContinuation {
         analyticModule: string;
         openSorry: string;
     };
+    /** The experimental lab where hypotheses are hardened into theorems before the ledger. */
+    lab: {
+        name: string;
+        repo: string;
+        /** The hardened branch-detection split, sorry-free, on an `exp` branch. */
+        hardened: {
+            branch: string;
+            commit: string;
+            summary: string;
+        };
+    };
     /** Attribution: which conversational log introduced each piece. */
     attribution: {
         /** Structured: session id → what it introduced. */
@@ -1114,6 +1125,21 @@ const metadata: ClaudeCodeSessionMetadata = {
             interfaceModule: 'FortyTwoI/Basic.lean',
             analyticModule: 'FortyTwoI/Analytic.lean',
             openSorry: 'h_bridge',
+        },
+        lab: {
+            name: 'james-gibson/lean-42i-lab',
+            repo: 'https://github.com/james-gibson/lean-42i-lab',
+            hardened: {
+                branch: 'exp/branch-detection-hard',
+                commit: '73bb77c2585186417fc2b0eba4e573e10d19e751',
+                summary:
+                    'The split "zeros are the norm, the branch is the argument" hardened into a ' +
+                    'theorem, not an example: the whole of C* preserves zeros (c != 0), the circle ' +
+                    'is exactly the norm-preserving subgroup (norm iff unimodular), 0 is the sharp ' +
+                    'exception, and the 3-cycle generalizes from (Z/7)* to any prime p = 1 mod 3. ' +
+                    'Sorry-free, standard three axioms. On an exp branch, not yet a ledger version, ' +
+                    'and distinct from H_bridge.',
+            },
         },
         attribution: {
             sessions: [

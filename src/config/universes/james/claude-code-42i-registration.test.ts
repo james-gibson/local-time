@@ -366,6 +366,14 @@ describe('Claude Code session 85984c52 (personal:claude_code_42i_session:2026)',
         expect(continuation.lean.analyticModule).toBe('FortyTwoI/Analytic.lean');
         expect(continuation.lean.openSorry).toBe('h_bridge');
 
+        // The experimental lab hardens hypotheses into theorems before the ledger.
+        expect(continuation.lab.name).toBe('james-gibson/lean-42i-lab');
+        expect(continuation.lab.repo).toBe('https://github.com/james-gibson/lean-42i-lab');
+        expect(continuation.lab.hardened.branch).toBe('exp/branch-detection-hard');
+        expect(continuation.lab.hardened.commit).toBe('73bb77c2585186417fc2b0eba4e573e10d19e751');
+        expect(continuation.lab.hardened.summary).toMatch(/norm iff unimodular/);
+        expect(continuation.lab.hardened.summary).toMatch(/distinct from H_bridge/);
+
         // Attribution is both structured and prose, and each session is dated.
         const sessions = continuation.attribution.sessions;
         expect(sessions.length).toBeGreaterThanOrEqual(6);
