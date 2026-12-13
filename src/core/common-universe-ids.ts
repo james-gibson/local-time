@@ -116,6 +116,21 @@ export class CommonUniverseIds {
    */
   static readonly PAGERANK_HISTORY = createHistoricalUniverseId('pagerank', 1996);
 
+  /**
+   * The Riemann hypothesis lineage container (the genomic path of Alpöge's proof).
+   *
+   * The umbrella for the dated ancestry of the proof — the trunk (Riemann,
+   * Weil's finite-field RH, Stepanov, Deligne) and the analytic/algebraic
+   * ingredient tiers. Modelled on `PAGERANK_HISTORY` and `EIGHTIES_MOVIE_TROPES`:
+   * the ancestor nodes declare one membership each, and the container holds the
+   * shared context and the disagreeing accounts.
+   */
+  static readonly RIEMANN_HYPOTHESIS_LINEAGE = createHistoricalUniverseId(
+    'riemann_hypothesis_lineage',
+    1859,
+    '1859-2026',
+  );
+
   // Containers the KB's frontmatter already declares.
   //
   // The lore template writes `parent-universes:` as symbolic names
