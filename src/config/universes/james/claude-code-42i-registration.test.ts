@@ -356,7 +356,8 @@ describe('Claude Code session 85984c52 (personal:claude_code_42i_session:2026)',
         // The ledger and the scaffold are named, not folded into a single repo.
         expect(continuation.ledger.name).toBe('james-gibson/42i');
         expect(continuation.ledger.site).toBe('https://james-gibson.github.io/42i/');
-        expect(continuation.ledger.versions).toBe(38);
+        // The count is deliberately not pinned — it grows; the invariant is stable.
+        expect(continuation.ledger.status).toMatch(/riemann-invariance-42i remains unproved/);
         expect(continuation.ledger.target.id).toBe('riemann-invariance-42i');
         expect(continuation.ledger.target.status).toBe('unproved');
         expect(continuation.ledger.target.openLemma).toBe('H_bridge');
@@ -365,6 +366,16 @@ describe('Claude Code session 85984c52 (personal:claude_code_42i_session:2026)',
         expect(continuation.lean.interfaceModule).toBe('FortyTwoI/Basic.lean');
         expect(continuation.lean.analyticModule).toBe('FortyTwoI/Analytic.lean');
         expect(continuation.lean.openSorry).toBe('h_bridge');
+
+        // The experimental lab hardens hypotheses into theorems before the ledger.
+        expect(continuation.lab.name).toBe('james-gibson/lean-42i-lab');
+        expect(continuation.lab.repo).toBe('https://github.com/james-gibson/lean-42i-lab');
+        expect(continuation.lab.hardened.branch).toBe('exp/branch-detection-hard');
+        expect(continuation.lab.hardened.commit).toBe('73bb77c2585186417fc2b0eba4e573e10d19e751');
+        expect(continuation.lab.hardened.summary).toMatch(/norm iff unimodular/);
+        expect(continuation.lab.hardened.summary).toMatch(/distinct from H_bridge/);
+        expect(continuation.lab.finding).toMatch(/H_bridge is RH-equivalent/);
+        expect(continuation.lab.finding).toMatch(/not a shortcut/);
 
         // Attribution is both structured and prose, and each session is dated.
         const sessions = continuation.attribution.sessions;
