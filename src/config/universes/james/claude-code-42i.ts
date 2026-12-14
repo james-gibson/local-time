@@ -398,8 +398,8 @@ export interface FormalContinuation {
         name: string;
         repo: string;
         site: string;
-        /** 39 versions as of 2026-12-13: 29 verified, 10 conditional, 0 retracted. */
-        versions: number;
+        /** Stable: the target is unproved; the version count grows and is deliberately not pinned. */
+        status: string;
         target: {
             id: string;
             /** Derived by the ledger's guard, never authored. */
@@ -427,6 +427,8 @@ export interface FormalContinuation {
             commit: string;
             summary: string;
         };
+        /** What the route index converges on. */
+        finding: string;
     };
     /** Attribution: which conversational log introduced each piece. */
     attribution: {
@@ -1112,7 +1114,9 @@ const metadata: ClaudeCodeSessionMetadata = {
             name: 'james-gibson/42i',
             repo: 'https://github.com/james-gibson/42i',
             site: 'https://james-gibson.github.io/42i/',
-            versions: 39,
+            status:
+                'A running ledger of pinned versions — the count grows; the invariant is stable: ' +
+                'riemann-invariance-42i remains unproved.',
             target: {
                 id: 'riemann-invariance-42i',
                 status: 'unproved',
@@ -1140,6 +1144,12 @@ const metadata: ClaudeCodeSessionMetadata = {
                     'Sorry-free, standard three axioms. On an exp branch, not yet a ledger version, ' +
                     'and distinct from H_bridge.',
             },
+            finding:
+                'Across ~50 falsifiable routes the lab converges on one fact: H_bridge is ' +
+                'RH-equivalent (the reduction is lossless), so the bridge is not a shortcut — ' +
+                'the open obligation is the analytic inequality alone, and the only way to ' +
+                'discharge H_bridge without proving it is to cite the external proof. Relayed ' +
+                'from the lab claim sheet, pinned by branch@sha, not independently re-verified here.',
         },
         attribution: {
             sessions: [
@@ -1226,10 +1236,10 @@ const metadata: ClaudeCodeSessionMetadata = {
                 'The formal half that carries the same notation into Lean landed eight ' +
                 'months later, built by the conversational sessions above rather than by ' +
                 'this one. The ledger (james-gibson/42i) records a version only when a ' +
-                'pinned Lean build produces a receipt: 39 versions as of 2026-12-13 (29 ' +
-                'verified, 10 conditional, 0 retracted), the target ' +
-                'riemann-invariance-42i still unproved, and H_bridge named as the single ' +
-                'open lemma. The scaffold (james-gibson/lean-42i) states the theorems: an ' +
+                'pinned Lean build produces a receipt — a running set of pinned versions — ' +
+                'with the target riemann-invariance-42i still unproved, and H_bridge named ' +
+                'as the single open lemma. The scaffold (james-gibson/lean-42i) states the ' +
+                'theorems: an ' +
                 'abstract interface (FortyTwoI/Basic.lean) with no sorry, and an analytic ' +
                 'target (FortyTwoI/Analytic.lean) whose one open step is h_bridge — the ' +
                 'folded-charge agreement these rung tests were already arguing about. The ' +
