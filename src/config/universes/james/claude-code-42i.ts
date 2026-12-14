@@ -1148,7 +1148,8 @@ const metadata: ClaudeCodeSessionMetadata = {
                 'Across ~50 falsifiable routes the lab converges on one fact: H_bridge is ' +
                 'RH-equivalent (the reduction is lossless), so the bridge is not a shortcut — ' +
                 'the open obligation is the analytic inequality alone, and the only way to ' +
-                'discharge H_bridge without proving it is to cite the external proof.',
+                'discharge H_bridge without proving it is to cite the external proof. Relayed ' +
+                'from the lab claim sheet, pinned by branch@sha, not independently re-verified here.',
         },
         attribution: {
             sessions: [
