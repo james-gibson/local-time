@@ -987,22 +987,6 @@ export const LAB_ROUTES: LabRoute[] = [
         result: "242 lines, Mathlib only, 21 theorems, zero `sorry`, compiles first pass; `bridge_argument` carries all six clauses in its type (place forced, class undecided, two-point fibre, recovery iff injective, no selector entailed, one exists)",
     },
     {
-        slug: 'full_argument',
-        branch: 'exp/full-argument',
-        sha: 'e68e4f4b551b06bf730adea4b7f4bd86d20f330e',
-        hypothesis: "every experiment is one law",
-        test: "reflect_involution, reflect_fixed_iff, reflect_flips, reflect_midpoint, reflectConj_involution, reflectConj_fixed_iff, centre_null, centre_42, centre_half, line_42, line_half, three_zeros, values_collapse, conjugate_product_real, conjugate_42, selector_not_entailed, collision_shape, content_does_not_collide, full_argument",
-        result: "the whole pile is one reflection law instantiated at centres `0`, `42`, `1/2`; `collision_shape` proves all thirteen shape facts in one conjunction, `content_does_not_collide` proves two objects share the shadow with different classes — the collision is exact at the shape layer and absent at the content layer",
-    },
-    {
-        slug: 'assembly',
-        branch: 'exp/assembly',
-        sha: 'e2c905d068739f31f240708e6697ff1a25210263',
-        hypothesis: "the split composes",
-        test: "Reflect.tau_fixed_point, Reflect.witness_shadow, Reflect.witness_not_onLine, Selector.selector_not_entailed, Selector.selector_exists, Main.assembled",
-        result: "three modules (Reflect ← Selector ← Main), `Main` re-derives the composite from exports only and builds green — the split is checked by compilation, not argument; D–H is proven in the literature, absent from Mathlib, and unnecessary here because the toy witness already discharges the shape claim",
-    },
-    {
         slug: 'bridge_decomposition',
         branch: 'exp/bridge-decomposition',
         sha: 'ce7ee403688b67e643e0fef46c74294d33940f27',

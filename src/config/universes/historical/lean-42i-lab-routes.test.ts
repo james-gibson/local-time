@@ -21,7 +21,8 @@ const parentUniverses = (u: Universe): string[] =>
 
 describe('42i falsification lab route index', () => {
     test('every route is generated, registered, and retrievable', async () => {
-        expect(lean42iLabRouteUniverses.length).toBeGreaterThanOrEqual(126);
+        // 128 exp branches minus the two that bunch experiments (full-argument, assembly).
+        expect(lean42iLabRouteUniverses.length).toBe(126);
         expect(lean42iLabRouteUniverses.length).toBe(LAB_ROUTES.length);
 
         const ids = allUniverses.map((u) => String((u as { universeId?: unknown }).universeId));
