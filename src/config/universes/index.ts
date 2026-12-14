@@ -32,7 +32,7 @@ import {
   electricTelegraphUniverse,
   september11AttacksUniverse,
   penicillinDiscoveryUniverse, tulsaMassacreMediaCoverageUniverse, tulsaRaceMassacre1921Universe, transistorInventionUniverse, worldWideWebUniverse
-, theBeatlesHistoricalUniverse, gamestopUniverses, costcoUniverses, pagerankHistoryUniverses, post911SkyscraperShiftUniverse, enronCollapseUniverse, alpogeRiemannProofUniverses, alpogeRiemannLineageUniverses, lean42iLabUniverses} from './historical';
+, theBeatlesHistoricalUniverse, gamestopUniverses, costcoUniverses, pagerankHistoryUniverses, post911SkyscraperShiftUniverse, enronCollapseUniverse, alpogeRiemannProofUniverses, alpogeRiemannLineageUniverses, lean42iLabUniverses, lean42iLabRouteUniverses} from './historical';
 import {allCybersecurityUniverses} from './cybersecurity';
 import {chuckBerryUniverse} from './chuckBerryUniverse';
 import {calvinKleinHistory} from './calvinKleinHistory';
@@ -142,6 +142,7 @@ export const allUniverses = [
   ...alpogeRiemannProofUniverses,
   ...alpogeRiemannLineageUniverses,
   ...lean42iLabUniverses,
+  ...lean42iLabRouteUniverses,
   ...texasTtsuMailersUniverses,
   ...texasMailerUniverses,
   idiocracyUniverse,
@@ -209,6 +210,7 @@ export {
   alpogeRiemannProofUniverses,
   alpogeRiemannLineageUniverses,
   lean42iLabUniverses,
+  lean42iLabRouteUniverses,
   texasTtsuMailersUniverses,
   texasMailerUniverses,
   costcoUniverses,

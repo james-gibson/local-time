@@ -2,6 +2,7 @@ export * from "./911";
 export * from "./alpoge-riemann";
 export * from "./alpoge-riemann-lineage";
 export * from "./lean-42i-lab";
+export * from "./lean-42i-lab-routes";
 export * from "./enron";
 export * from "./beatles";
 export * from "./tulsa-massacre";
