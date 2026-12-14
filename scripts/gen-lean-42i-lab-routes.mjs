@@ -22,6 +22,12 @@ const shas = JSON.parse(readFileSync(join(root, 'scripts', 'lean-42i-lab', 'shas
 
 const slugOf = (branch) => branch.replace(/^exp\//, '').replace(/-/g, '_');
 
+// Two branches bunch experiments together rather than recording a single
+// falsifiable route, so they are not routes: `full-argument` collapses every
+// experiment into one reflection law, and `assembly` composes the module split
+// (Reflect <- Selector <- Main). CLAIMS.md counts them under "Supporting".
+const SKIP = new Set(['exp/full-argument', 'exp/assembly']);
+
 const routes = [];
 for (const line of md.split('\n')) {
     if (!line.startsWith('|')) continue;
@@ -31,6 +37,7 @@ for (const line of md.split('\n')) {
     const branch = branchRaw.replace(/`/g, '');
     if (branch === 'branch' || branch === '---' || branch === 'main') continue;
     if (!branch.startsWith('exp/')) continue;
+    if (SKIP.has(branch)) continue;
 
     const sha = shas[branch];
     if (!sha) {
