@@ -376,6 +376,7 @@ describe('Claude Code session 85984c52 (personal:claude_code_42i_session:2026)',
         expect(continuation.lab.hardened.summary).toMatch(/distinct from H_bridge/);
         expect(continuation.lab.finding).toMatch(/H_bridge is RH-equivalent/);
         expect(continuation.lab.finding).toMatch(/not a shortcut/);
+        expect(continuation.lab.finding).toMatch(/not independently re-verified here/);
 
         // Attribution is both structured and prose, and each session is dated.
         const sessions = continuation.attribution.sessions;
