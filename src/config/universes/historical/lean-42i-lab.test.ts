@@ -81,4 +81,11 @@ describe('42i falsification lab (history:lean_42i_lab:2026)', () => {
         expect(description).toMatch(/e5d8949/);
         expect((lean42iLabUniverse as any).metadata.description).toMatch(/lossless/);
     });
+
+    test('the record declares its own boundary: transcription, not verification', () => {
+        const provenance = (lean42iLabUniverse as any).metadata.provenance as string;
+        expect(provenance).toMatch(/faithful transcription/);
+        expect(provenance).toMatch(/not re-derived/);
+        expect(provenance).toMatch(/no Lean build is run here/);
+    });
 });
