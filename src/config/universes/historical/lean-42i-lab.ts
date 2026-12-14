@@ -31,6 +31,18 @@ const EVIDENCE = [
   'Per-branch receipts: lake env lean FortyTwoI/Check*.lean prints #print axioms',
 ];
 
+/**
+ * The honest boundary of this record: it is a faithful transcription, not an
+ * independent verification. Every claim is pinned to a branch@sha in the lab's
+ * own claim sheet, but no Lean build is run here, so the theorems are the lab's
+ * receipts relayed — not re-derived. An audit of the record, not of the maths.
+ */
+const PROVENANCE =
+    'Transcribed from james-gibson/lean-42i-lab CLAIMS.md and EXPERIMENTS.md, each pinned ' +
+    'to its branch@sha. This record vouches for faithful transcription and well-formedness ' +
+    '(types, registration, tests) — not for the theorems: no Lean build is run here, so every ' +
+    'theorem is the lab receipt relayed, not re-derived.';
+
 interface LabCitation {
     slug: string;
     branch: string;
@@ -196,6 +208,8 @@ export const lean42iLabUniverse: Universe = createHistoricalBuilder()
     })
     .addParent(CommonUniverseIds.WORLD_HISTORY)
     .build();
+
+(lean42iLabUniverse.metadata as unknown as Record<string, unknown>).provenance = PROVENANCE;
 
 function buildCitation(citation: LabCitation): Universe {
     const universeId = `history:lean_42i_lab_${citation.slug}:2026`;
