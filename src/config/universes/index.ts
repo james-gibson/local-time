@@ -80,6 +80,9 @@ import {homeEnergyLogSept2025Universe} from "./james/solar"
 // tests (james-gibson/local-time#27's registration rule applies: a universe not spread
 // into `allUniverses` is constructed, validated and silently discarded).
 import {claudeCode42iSessionUniverse} from "./james/claude-code-42i"
+// The 42i notation research tree: one container and four workstreams, organized
+// by membership edges rather than a second copy of each plan (james-gibson/local-time#74).
+import {notationResearchUniverses} from "./james/42i-notation"
 import {damPodcastEpisodeUniverse} from "./podcast/hydrology-impacts"
 // The `youtube/` namespace: a clip and the response video that plays it, with the
 // measured drift between their runtime clocks. Two universes, one drift record.
@@ -159,6 +162,9 @@ export const allUniverses = [
   williamsDisneyAladdinDisputeUniverse,
   homeEnergyLogSept2025Universe,
   claudeCode42iSessionUniverse,
+  // The 42i notation research tree (container + four members). Spread, never
+  // nested: a nested array puts an array where a universe belongs (#45, #68).
+  ...notationResearchUniverses,
   damPodcastEpisodeUniverse,
   // The politics namespaces (#126). `global-politics/` had no barrel and nothing
   // imported it, so its modules were never evaluated — which is why three of them
