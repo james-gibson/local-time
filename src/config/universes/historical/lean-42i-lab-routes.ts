@@ -5,7 +5,7 @@ import { LAB_ROUTES, type LabRoute } from './lean-42i-lab-routes.data';
 /**
  * The 42i falsification lab — the full route index, one universe per route.
  *
- * `EXPERIMENTS.md` in `james-gibson/lean-42i-lab` records 128 falsifiable routes:
+ * `EXPERIMENTS.md` in `james-gibson/lean-42i-lab` records 143 falsifiable routes:
  * each is a hypothesis, a falsifiable test, and a verdict (holds / negative /
  * obstructed / stub / half-proved / partial / lossy …). This module turns that
  * index into one universe per route, so every hypothesis is addressable and
