@@ -55,7 +55,7 @@ interface LedgerCommit {
     items: { name: string; statement: string }[];
 }
 
-/** The three commits on 42i-prep, newest last. */
+/** The commits on 42i-prep, oldest first. */
 const COMMITS: LedgerCommit[] = [
     {
         slug: 'monotonicity_bridge',
@@ -120,6 +120,141 @@ const COMMITS: LedgerCommit[] = [
             },
         ],
     },
+    {
+        slug: 'root_aggregator',
+        sha: '26f4626',
+        fullSha: '26f4626dcbd4f9f2c60a045f34289eb1e14234e4',
+        day: '2026-12-23T00:00:00Z',
+        name: 'The root aggregates every library module',
+        summary:
+            'FortyTwoI.lean imports every library module instead of only Basic and Analytic, so ' +
+            'the root build covers the whole tree.',
+        items: [
+            {
+                name: 'FortyTwoI.lean',
+                statement: 'aggregates every library module, not only Basic and Analytic',
+            },
+        ],
+    },
+    {
+        slug: 'namespaced_receipts',
+        sha: '6195144',
+        fullSha: '6195144554c100f71b023c7d7ea04550387f539b',
+        day: '2026-12-23T00:00:00Z',
+        name: 'Namespaced receipts and the analytic-core skeleton',
+        summary:
+            'The seven analytic-core areas get skeleton modules (Bridge, Hadamard, L-Functions, ' +
+            'Li, Perron, ZeroCounting, ZetaBounds), seven Check modules move to namespaced ' +
+            'receipts, and the root aggregator grows.',
+        items: [
+            { name: 'Analytic/Bridge.lean', statement: 'analytic-core skeleton module' },
+            { name: 'Analytic/Hadamard.lean', statement: 'analytic-core skeleton module' },
+            { name: 'Analytic/LFunctions.lean', statement: 'analytic-core skeleton module' },
+            { name: 'Analytic/Li.lean', statement: 'analytic-core skeleton module' },
+            { name: 'Analytic/Perron.lean', statement: 'analytic-core skeleton module' },
+            { name: 'Analytic/ZeroCounting.lean', statement: 'analytic-core skeleton module' },
+            { name: 'Analytic/ZetaBounds.lean', statement: 'analytic-core skeleton module' },
+            {
+                name: 'Check*.lean',
+                statement: 'seven Check modules move their receipts into their own namespaces',
+            },
+        ],
+    },
+    {
+        slug: 'release_receipt_seven',
+        sha: '23b8159',
+        fullSha: '23b81597b5529781743eee9f0065d73b5b39c64c',
+        day: '2026-12-23T00:00:00Z',
+        name: 'One release receipt over the seven component receipts',
+        summary:
+            'CheckRelease.lean states one receipt that calls the seven component receipts, so a ' +
+            'single axiom line can stand for the checked core.',
+        items: [
+            {
+                name: 'release_receipt',
+                statement: 'one receipt over the seven component receipts',
+            },
+        ],
+    },
+    {
+        slug: 'release_axiom_line',
+        sha: '116a9c8',
+        fullSha: '116a9c83cc35c1f4e5f6d6eb74484efba62ed558',
+        day: '2026-12-23T00:00:00Z',
+        name: 'CI prints the release receipt axiom line',
+        summary:
+            'The verify workflow prints the axiom line of the release receipt when the file is ' +
+            'present, so the roll-up is evidence in CI, not only locally.',
+        items: [
+            {
+                name: '.github/workflows/verify.yml',
+                statement: 'print the release receipt axiom line when the file is present',
+            },
+        ],
+    },
+    {
+        slug: 'release_imports_built',
+        sha: '822b2bb',
+        fullSha: '822b2bb8841458b7998e642ee51363f83a7ff169',
+        day: '2026-12-23T00:00:00Z',
+        name: 'CI builds the release imports first',
+        summary:
+            'The workflow builds the imports of the release receipt before printing its axioms, so ' +
+            'the axiom line is read from a built file.',
+        items: [
+            {
+                name: '.github/workflows/verify.yml',
+                statement: 'build the release receipt imports before printing axioms',
+            },
+        ],
+    },
+    {
+        slug: 'per_module_receipts',
+        sha: '18ead55',
+        fullSha: '18ead55836bbe42567af7afe9d96991420f72a7f',
+        day: '2026-12-23T00:00:00Z',
+        name: 'One namespaced receipt per Check module',
+        summary:
+            'Thirty Check modules each carry their own namespaced receipt (check_receipt, ' +
+            'check42i_receipt, bridge_probe_receipt, …), rolling up 209 axiom prints.',
+        items: [
+            {
+                name: 'Check*.lean',
+                statement: 'one namespaced receipt per module: 30 files, 209 axiom prints rolled up',
+            },
+        ],
+    },
+    {
+        slug: 'release_receipt_thirty',
+        sha: '4a1bd4a',
+        fullSha: '4a1bd4afbddc281990536787e130e2868b2e445a',
+        day: '2026-12-23T00:00:00Z',
+        name: 'The release receipt spans all thirty components',
+        summary:
+            'release_receipt now calls all thirty component receipts (plus the Wobble and Zero split families), so one axiom line covers the whole checked core.',
+        items: [
+            {
+                name: 'release_receipt',
+                statement: 'calls all thirty component receipts',
+            },
+        ],
+    },
+    {
+        slug: 'code_map',
+        sha: '3254d7e',
+        fullSha: '3254d7e15ec55ed4bc1f625a9d2214e62225b4e3',
+        day: '2026-12-23T00:00:00Z',
+        name: 'A 42i map of the code sections',
+        summary:
+            'docs/code-map.md maps the code sections of the ledger: navigational, not a claim of ' +
+            'ownership.',
+        items: [
+            {
+                name: 'docs/code-map.md',
+                statement: 'navigational map of the code sections, not a claim of ownership',
+            },
+        ],
+    },
 ];
 
 const CONTAINER_ID = 'history:lean_42i_ledger:2026';
@@ -174,7 +309,7 @@ export const lean42iLedgerUniverse: Universe = createHistoricalBuilder()
         certainty: 0.9,
         type: KeyframeType.MILESTONE,
         description:
-            'Three commits on 42i-prep, lake build green, receipts unchanged at [propext, ' +
+            'Eleven commits on 42i-prep, lake build green, receipts unchanged at [propext, ' +
             'Classical.choice, Quot.sound]. Open directions stay open: the Li converse, Robin ↔ RH, ' +
             'Montgomery–Vaughan, and H_bridge (with its recorded no-go).',
     })
