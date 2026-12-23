@@ -25,12 +25,12 @@ const parentUniverses = (u: Universe): string[] =>
     ((u as any).connections?.natural?.parentUniverses ?? []) as string[];
 
 describe('42i ledger (history:lean_42i_ledger:2026)', () => {
-    test('the container and three commit nodes are registered and retrievable', async () => {
+    test('the container and eleven commit nodes are registered and retrievable', async () => {
         const ids = allUniverses.map((u) => String((u as { universeId?: unknown }).universeId));
         const ledgerIds = lean42iLedgerUniverses.map((u) => String(u.universeId));
 
-        expect(lean42iLedgerCommitUniverses).toHaveLength(3);
-        expect(lean42iLedgerUniverses).toHaveLength(4);
+        expect(lean42iLedgerCommitUniverses).toHaveLength(11);
+        expect(lean42iLedgerUniverses).toHaveLength(12);
         for (const id of ledgerIds) expect(ids).toContain(id);
         expect(new Set(ledgerIds).size).toBe(ledgerIds.length);
 
