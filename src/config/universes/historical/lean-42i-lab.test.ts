@@ -25,12 +25,12 @@ const parentUniverses = (u: Universe): string[] =>
     ((u as any).connections?.natural?.parentUniverses ?? []) as string[];
 
 describe('42i falsification lab (history:lean_42i_lab:2026)', () => {
-    test('the container and six citation nodes are registered and retrievable', async () => {
+    test('the container and twenty-one citation nodes are registered and retrievable', async () => {
         const ids = allUniverses.map((u) => String((u as { universeId?: unknown }).universeId));
         const labIds = lean42iLabUniverses.map((u) => String(u.universeId));
 
-        expect(lean42iLabCitationUniverses).toHaveLength(6);
-        expect(lean42iLabUniverses).toHaveLength(7);
+        expect(lean42iLabCitationUniverses).toHaveLength(21);
+        expect(lean42iLabUniverses).toHaveLength(22);
         for (const id of labIds) expect(ids).toContain(id);
         expect(new Set(labIds).size).toBe(labIds.length);
 
