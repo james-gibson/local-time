@@ -89,6 +89,11 @@ import {disclosureUniverses} from "./james/42i-disclosure"
 // The 42i ledger, captured into local-time: 69 versions, 69 receipts, the target
 // set, the theorem statements, and the receipt seals. Spread, never nested.
 import {ledgerUniverses} from "./james/42i-ledger"
+// The 42i cost-attribution argument, published as public keyframes: real vs
+// reactive power, and the book-time / fault-attribution vocabulary. The scrubbed
+// cut — the argument is public, the session and its cost are not. Spread, never
+// nested (#45, #68).
+import {attributionUniverses} from "./james/42i-attribution"
 import {damPodcastEpisodeUniverse} from "./podcast/hydrology-impacts"
 // The `youtube/` namespace: a clip and the response video that plays it, with the
 // measured drift between their runtime clocks. Two universes, one drift record.
@@ -179,6 +184,8 @@ export const allUniverses = [
   ...disclosureUniverses,
   // The 42i ledger (one universe). Spread, never nested (#45, #68).
   ...ledgerUniverses,
+  // The 42i cost-attribution argument (one universe, public). Spread, never nested.
+  ...attributionUniverses,
   damPodcastEpisodeUniverse,
   // The politics namespaces (#126). `global-politics/` had no barrel and nothing
   // imported it, so its modules were never evaluated — which is why three of them
