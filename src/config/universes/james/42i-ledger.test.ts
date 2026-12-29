@@ -3,7 +3,7 @@ import { isValidUniverseId } from '../../../core/universe-ids';
 import { ConfigLoader } from '../../config-loader';
 import { UniverseRegistry } from '../../universe-registry';
 import { allUniverses } from '../index';
-import { LEDGER_UNIVERSE_ID, ledgerUniverse, ledgerUniverses, THEOREMS, VERIFICATIONS } from './42i-ledger';
+import { LEDGER_UNIVERSE_ID, LAYERS, ledgerUniverse, ledgerUniverses, THEOREMS, VERIFICATIONS } from './42i-ledger';
 
 /**
  * The 42i ledger, captured into local-time.
@@ -171,5 +171,49 @@ describe('the 42i ledger universe', () => {
     const seed = byId.get('0.1.0')!;
     expect(seed.status).toBe('conditional');
     expect(seed.hypotheses).toEqual(['H_pos', 'H_cal']);
+  });
+
+  test('the witness statements and bridge are captured', () => {
+    const captured = (ledgerUniverse as unknown as {
+      metadata: { theorems?: typeof THEOREMS };
+    }).metadata.theorems;
+
+    const byName = new Map(captured!.map((theorem) => [theorem.name, theorem]));
+
+    // The upstream witness statement — the far side of the bridge.
+    expect(byName.get('riemannZeta_eq_zero_re')).toEqual({
+      name: 'riemannZeta_eq_zero_re',
+      statement: 'riemannZeta_eq_zero_re : RiemannZetaZerosOnLine',
+      statement_sha256: '',
+      proven_by:
+        'upstream — Alpöge–Claude (leanprover-community/riemann-hypothesis@40e56bab) and rh-witness-action claim lean-claim:ac2d64564163e52c',
+    });
+
+    // The bridge theorem connecting H_bridge to that upstream statement.
+    expect(byName.get('FortyTwoI.Partition.h_bridge_iff_zeros_on_line')).toEqual({
+      name: 'FortyTwoI.Partition.h_bridge_iff_zeros_on_line',
+      statement:
+        'theorem h_bridge_iff_zeros_on_line : FortyTwoI.Analytic.H_bridge ↔ RiemannZetaZerosOnLine',
+      statement_sha256: 'd3b48feecccc35c1683970b8787a79fd45d6743ef36cd550aaa2ae3654a12246',
+      proven_by: 'target (h-bridge-iff-rh); proved through by 0.42.424202612290418',
+    });
+  });
+
+  test('the sibling layers are cross-referenced, not duplicated', () => {
+    const captured = (ledgerUniverse as unknown as {
+      metadata: { layers?: typeof LAYERS };
+    }).metadata.layers;
+
+    expect(captured).toBeDefined();
+    expect(captured).toHaveLength(LAYERS.length);
+
+    // Every layer is a distinct universe, and none is this ledger's own id.
+    const ids = captured!.map((layer) => layer.universeId);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).not.toContain(LEDGER_UNIVERSE_ID);
+
+    // The two most load-bearing siblings are named with their role.
+    expect(ids).toContain('personal:42i_notation:2026');
+    expect(ids).toContain('history:lean_42i_lab:2026');
   });
 });
