@@ -83,6 +83,12 @@ import {claudeCode42iSessionUniverse} from "./james/claude-code-42i"
 // The 42i notation research tree: one container and four workstreams, organized
 // by membership edges rather than a second copy of each plan (james-gibson/local-time#74).
 import {notationResearchUniverses} from "./james/42i-notation"
+// The 42i disclosure incident: one self-managed record of the out-of-order post
+// and the approval gate that now gates it. Spread, never nested (#45, #68).
+import {disclosureUniverses} from "./james/42i-disclosure"
+// The 42i ledger, captured into local-time: 69 versions, 69 receipts, the target
+// set, the theorem statements, and the receipt seals. Spread, never nested.
+import {ledgerUniverses} from "./james/42i-ledger"
 import {damPodcastEpisodeUniverse} from "./podcast/hydrology-impacts"
 // The `youtube/` namespace: a clip and the response video that plays it, with the
 // measured drift between their runtime clocks. Two universes, one drift record.
@@ -168,6 +174,10 @@ export const allUniverses = [
   // The 42i notation research tree (container + four members). Spread, never
   // nested: a nested array puts an array where a universe belongs (#45, #68).
   ...notationResearchUniverses,
+  // The 42i disclosure incident (one universe). Spread, never nested (#45, #68).
+  ...disclosureUniverses,
+  // The 42i ledger (one universe). Spread, never nested (#45, #68).
+  ...ledgerUniverses,
   damPodcastEpisodeUniverse,
   // The politics namespaces (#126). `global-politics/` had no barrel and nothing
   // imported it, so its modules were never evaluated — which is why three of them
