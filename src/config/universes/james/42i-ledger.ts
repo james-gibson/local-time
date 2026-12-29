@@ -57,7 +57,9 @@ const SOURCES: readonly string[] = [
   'The ledger README: what a version is, the guard, and the scope ("42i, not RH").',
   'Version 0.42.424202612290418 (verified) — the witness bridge: receipt_sha256 a42032f82eb8f6649e5fa1f62f1f0c26bac15672fc7c18c2f8e88912e282d175, fingerprint 8d4e28dcc6f1c3b1b2ae0bf7d774f1e34beed69c36c13265185c6738eb366c12.',
   'Version 0.42.424202612290429 (verified) — the unconditional six-way equivalence riemann_invariance_42i_tfae6.',
-  'The external Alpöge–Claude proof (reference receipt alpoge-40e56bab.json) and the rh-witness-action resumable witness pipeline (run 52424503611, claim lean-claim:ac2d64564163e52c) — references, not ledger versions.',
+  'The external Alpöge–Claude proof (reference receipt alpoge-40e56bab.json): riemannZeta_eq_zero_re at leanprover-community/riemann-hypothesis@40e56bab — a reference, not a ledger version.',
+  'The rh-witness-action resumable witness pipeline (https://github.com/james-gibson/rh-witness-action): run 52424503611 produced claim lean-claim:ac2d64564163e52c for riemannZeta_eq_zero_re (standard axioms, zero sorry).',
+  'The falsification lab (history:lean_42i_lab:2026): ~20 exp/* routes, graded proved/negative/obstructed/stub/half-proved — including the witness routes exp/witness-no-invalidate and exp/witness-resumable.',
   'The pre-history reference (before-the-ledger.json): the 2026-04-03 session 85984c52 that first built the notation.',
 ];
 
@@ -167,6 +169,26 @@ export const THEOREMS: readonly TheoremContent[] = [
     statement_sha256: 'b2abe19c89c51dcd4b940c7c8cdc79bb66d26e595f5c08a45bc884f469ec4365',
     proven_by: '0.42.424202612290429 (verified, unconditional)',
   },
+  {
+    // The upstream witness statement — the far side of the bridge. It is not a
+    // ledger version: it is asserted by the external Alpöge–Claude proof and by
+    // the first-party witness pipeline, and its claim is content-addressed.
+    name: 'riemannZeta_eq_zero_re',
+    statement: 'riemannZeta_eq_zero_re : RiemannZetaZerosOnLine',
+    statement_sha256: '',
+    proven_by:
+      'upstream — Alpöge–Claude (leanprover-community/riemann-hypothesis@40e56bab) and rh-witness-action claim lean-claim:ac2d64564163e52c',
+  },
+  {
+    // The bridge theorem connecting H_bridge to that upstream statement. Its
+    // formal is 42i's own interface result; pinning it alone did not discharge
+    // the target — the witnessed bridge did.
+    name: 'FortyTwoI.Partition.h_bridge_iff_zeros_on_line',
+    statement:
+      'theorem h_bridge_iff_zeros_on_line : FortyTwoI.Analytic.H_bridge ↔ RiemannZetaZerosOnLine',
+    statement_sha256: 'd3b48feecccc35c1683970b8787a79fd45d6743ef36cd550aaa2ae3654a12246',
+    proven_by: 'target (h-bridge-iff-rh); proved through by 0.42.424202612290418',
+  },
 ];
 
 /** The verification context that makes a version anti-crank. */
@@ -265,6 +287,45 @@ export const VERIFICATIONS: readonly VerificationContext[] = [
   },
 ];
 
+/** A sibling layer in the 42i story, referenced by universe id. */
+export interface LayerReference {
+  /** The universe id of the sibling layer. */
+  universeId: string;
+  /** What this layer holds in the 42i story. */
+  role: string;
+}
+
+/**
+ * The other layers of the 42i formal story, so this ledger universe is
+ * lore-accurate rather than an island. Each layer is already recorded in
+ * local-time under its own universe; this names them and their role, so the
+ * ledger is one node in the connected record rather than a duplicate of any of
+ * them.
+ */
+export const LAYERS: readonly LayerReference[] = [
+  {
+    universeId: 'personal:claude_code_42i_session:2026',
+    role: 'the April session that first built the notation',
+  },
+  { universeId: 'personal:42i_notation:2026', role: 'the notation research plan' },
+  {
+    universeId: 'history:lean_42i_ledger:2026',
+    role: 'the analytic core — the lean-42i 42i-prep commits',
+  },
+  {
+    universeId: 'history:lean_42i_lab:2026',
+    role: 'the falsification lab — the exp/* experiment routes',
+  },
+  {
+    universeId: 'history:alpoge_riemann_proof:2026',
+    role: 'the external Alpöge–Claude proof',
+  },
+  {
+    universeId: 'history:gan_gross_prasad_conjecture:2012',
+    role: 'the Riemann lineage',
+  },
+];
+
 /** Build the ledger universe. */
 const buildLedgerUniverse = (): Universe => {
   if (!isValidUniverseId(LEDGER_UNIVERSE_ID)) {
@@ -331,6 +392,10 @@ const buildLedgerUniverse = (): Universe => {
   // with no receipt behind it.
   (universe.metadata as { verifications?: readonly VerificationContext[] }).verifications =
     VERIFICATIONS;
+
+  // Capture the sibling layers so the ledger is one node in the connected 42i
+  // record, not an island.
+  (universe.metadata as { layers?: readonly LayerReference[] }).layers = LAYERS;
 
   return universe;
 };
